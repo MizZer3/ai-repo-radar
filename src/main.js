@@ -202,9 +202,12 @@ function renderStatic() {
   $('#title').textContent = t(state.lang, 'title');
   $('#search').placeholder = t(state.lang, 'searchPlaceholder');
   // Прапор і код мови, яка зараз увімкнена; натискання перемикає на іншу.
-  $('#langToggle').innerHTML = `<span class="flag">${FLAGS[state.lang]}</span><span>${state.lang === 'uk' ? 'UA' : 'EN'}</span>`;
-  $('#langToggle').title = t(state.lang, 'switchLang');
-  $('#langToggle').setAttribute('aria-label', t(state.lang, 'switchLang'));
+  // Два прапори поруч, вибраний підсвічений; натискання на інший перемикає мову.
+  const names = { uk: 'Українська', en: 'English' };
+  $('#langToggle').innerHTML = LANGS.map((l) => {
+    const on = l === state.lang;
+    return `<button type="button" class="lang-opt${on ? ' on' : ''}" data-lang="${l}" role="radio" aria-checked="${on}" title="${names[l]}" aria-label="${names[l]}"><span class="flag">${FLAGS[l]}</span></button>`;
+  }).join('');
   $('#sortLabel').textContent = t(state.lang, 'sort');
   const sorts = ['added', 'stars', 'growth', 'updated'];
   if (state.query.trim()) sorts.unshift('relevance');
@@ -509,8 +512,10 @@ function bindEvents() {
 
   $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; refresh(); });
 
-  $('#langToggle').addEventListener('click', () => {
-    state.lang = state.lang === 'uk' ? 'en' : 'uk';
+  $('#langToggle').addEventListener('click', (e) => {
+    const opt = e.target.closest('[data-lang]');
+    if (!opt || opt.dataset.lang === state.lang) return;
+    state.lang = opt.dataset.lang;
     saveLang(state.lang);
     haptic();
     renderAll();
