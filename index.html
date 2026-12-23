@@ -8,8 +8,8 @@
     <meta name="description" content="Пошук і фільтри по GitHub-репо для AI-агентів, skills і MCP" />
     <script>
       (function () {
-        var m = 'dark';
-        try { m = localStorage.getItem('repo-catalog:theme') || 'dark'; } catch (e) {}
+        var m = 'auto';
+        try { m = localStorage.getItem('repo-catalog:theme') || 'auto'; } catch (e) {}
         document.documentElement.setAttribute('data-mode', m);
         if (m !== 'auto') document.documentElement.setAttribute('data-theme', m);
       })();
@@ -24,9 +24,12 @@
         <div class="top-row">
           <h1 id="title"></h1>
           <div class="top-actions">
-            <button id="themeToggle" class="icon-btn" type="button"></button>
-            <button id="favToggle" class="icon-btn" type="button" aria-pressed="false"></button>
-            <button id="langToggle" class="pill-btn" type="button"></button>
+            <button id="themeToggle" class="switch-btn" type="button" role="switch" aria-checked="false">
+              <span class="sw-icon sun" aria-hidden="true">☀</span>
+              <span class="sw-track"><span class="sw-knob"></span></span>
+              <span class="sw-icon moon" aria-hidden="true">☾</span>
+            </button>
+            <button id="langToggle" class="lang-btn" type="button"></button>
           </div>
         </div>
         <div class="search-row">
@@ -34,7 +37,10 @@
         </div>
         <div id="catChips" class="chip-row" role="toolbar"></div>
         <div class="toolbar">
-          <button id="filtersBtn" class="pill-btn" type="button" aria-expanded="false"></button>
+          <div class="toolbar-left">
+            <button id="filtersBtn" class="pill-btn" type="button" aria-expanded="false"></button>
+            <button id="favToggle" class="pill-btn fav-pill" type="button" aria-pressed="false"></button>
+          </div>
           <label class="sort">
             <span id="sortLabel" class="visually-hidden"></span>
             <select id="sort"></select>

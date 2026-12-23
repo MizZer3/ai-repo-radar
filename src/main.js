@@ -34,7 +34,7 @@ const state = {
   filtersOpen: false,
   shown: CONFIG.pageSize,
   openId: null,
-  theme: 'dark', // dark | light | auto
+  theme: 'auto', // auto (як у Telegram) | dark | light
   showImages: true,
 };
 
@@ -104,14 +104,21 @@ function applyTheme() {
   paintTelegramChrome(state.theme === 'auto' ? null : CHROME[state.theme]);
 }
 
+// Тумблер: ліворуч світла, праворуч темна. Показує тему, яка зараз на екрані.
 function renderThemeToggle() {
   const b = $('#themeToggle');
-  const icon = { dark: '☾', light: '☀', auto: '◐' }[state.theme];
-  const next = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
-  b.textContent = icon;
-  b.title = `${t(state.lang, 'theme_' + state.theme)} → ${t(state.lang, 'theme_' + next)}`;
-  b.setAttribute('aria-label', t(state.lang, 'theme_' + state.theme));
+  const dark = effectiveScheme() === 'dark';
+  b.setAttribute('aria-checked', String(dark));
+  b.classList.toggle('on', dark);
+  const label = t(state.lang, dark ? 'theme_dark' : 'theme_light');
+  b.title = label;
+  b.setAttribute('aria-label', label);
 }
+
+const FLAGS = {
+  uk: '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#0057B7"/><rect y="10" width="30" height="10" fill="#FFD700"/></svg>',
+  en: '<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fgb"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fgt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fgb)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fgt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+};
 
 // ---------- картинки ----------
 
@@ -194,8 +201,10 @@ function renderStatic() {
   document.title = t(state.lang, 'title');
   $('#title').textContent = t(state.lang, 'title');
   $('#search').placeholder = t(state.lang, 'searchPlaceholder');
-  $('#langToggle').textContent = state.lang === 'uk' ? 'EN' : 'UA';
-  $('#langToggle').setAttribute('aria-label', state.lang === 'uk' ? 'English' : 'Українська');
+  // Прапор і код мови, яка зараз увімкнена; натискання перемикає на іншу.
+  $('#langToggle').innerHTML = `<span class="flag">${FLAGS[state.lang]}</span><span>${state.lang === 'uk' ? 'UA' : 'EN'}</span>`;
+  $('#langToggle').title = t(state.lang, 'switchLang');
+  $('#langToggle').setAttribute('aria-label', t(state.lang, 'switchLang'));
   $('#sortLabel').textContent = t(state.lang, 'sort');
   const sorts = ['added', 'stars', 'growth', 'updated'];
   if (state.query.trim()) sorts.unshift('relevance');
@@ -207,7 +216,8 @@ function renderStatic() {
 
 function renderFavToggle() {
   const b = $('#favToggle');
-  b.textContent = state.onlyFav ? '★' : '☆';
+  const n = favorites.size;
+  b.innerHTML = `<span class="fav-star">${state.onlyFav ? '★' : '☆'}</span> ${esc(t(state.lang, 'favorites'))}${n ? ` <span class="badge">${n}</span>` : ''}`;
   b.setAttribute('aria-pressed', String(state.onlyFav));
   b.title = t(state.lang, 'onlyFavorites');
   b.setAttribute('aria-label', t(state.lang, 'onlyFavorites'));
@@ -264,6 +274,7 @@ function renderFiltersPanel() {
     `<section class="f-group f-row">
        <label class="switch"><input type="checkbox" id="hideSusp" ${state.hideSuspicious ? 'checked' : ''}/> <span>${esc(t(state.lang, 'hideSuspicious'))}</span></label>
        <label class="switch"><input type="checkbox" id="showImages" ${state.showImages ? 'checked' : ''}/> <span>${esc(t(state.lang, 'showImages'))}</span></label>
+       ${state.theme !== 'auto' ? `<button type="button" class="link-btn" id="themeAuto">${esc(t(state.lang, 'themeFollowTg'))}</button>` : ''}
        <button type="button" class="link-btn" id="resetBtn">${esc(t(state.lang, 'reset'))}</button>
      </section>`,
   ].join('');
@@ -289,7 +300,7 @@ function card(r) {
     ${thumb(r)}
     <div class="card-head">
       <div class="card-title">${state.showImages ? `<img class="ava" src="${esc(avatar(owner))}" alt="" loading="lazy" decoding="async" />` : ''}<span><span class="owner">${esc(owner)}/</span><span class="name">${esc(name)}</span></span></div>
-      <button type="button" class="fav-btn${fav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${esc(t(state.lang, fav ? 'removeFav' : 'addFav'))}">${fav ? '★' : '☆'}</button>
+      <button type="button" class="fav-btn${fav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${fav}" title="${esc(t(state.lang, fav ? 'removeFav' : 'addFav'))}" aria-label="${esc(t(state.lang, fav ? 'removeFav' : 'addFav'))}">${fav ? '★' : '☆'}</button>
     </div>
     <p class="desc">${esc(desc)}</p>
     <div class="meta">
@@ -360,7 +371,7 @@ function renderDetail(id) {
     <div class="sheet">
       <div class="sheet-top">
         <button type="button" class="icon-btn" id="closeDetail" aria-label="${esc(t(L, 'back'))}">←</button>
-        <button type="button" class="fav-btn big${fav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${esc(t(L, fav ? 'removeFav' : 'addFav'))}">${fav ? '★' : '☆'}</button>
+        <button type="button" class="fav-text${fav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${fav}">${fav ? '★' : '☆'} ${esc(t(L, fav ? 'removeFav' : 'addFav'))}</button>
       </div>
       ${thumb(r, 'thumb big')}
       <h2>${state.showImages ? `<img class="ava" src="${esc(avatar(r.full_name.split('/')[0], 56))}" alt="" />` : ''}<span><span class="owner">${esc(r.full_name.split('/')[0])}/</span>${esc(r.full_name.split('/')[1])}</span></h2>
@@ -425,12 +436,12 @@ function shareRepo(r) {
 }
 
 let toastTimer;
-function toast(msg) {
+function toast(msg, ms = 1800) {
   const el = $('#toast');
   el.textContent = msg;
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.hidden = true; }, 1800);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms);
 }
 
 // ---------- URL (для браузера й посилань) ----------
@@ -468,10 +479,14 @@ function applyStartParam() {
 
 // ---------- події ----------
 
+let favHintShown = false;
 function toggleFav(id) {
-  if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+  const adding = !favorites.has(id);
+  if (adding) favorites.add(id); else favorites.delete(id);
   haptic('light');
   saveFavorites(favorites);
+  if (adding && !favHintShown) { favHintShown = true; toast(t(state.lang, 'favHint'), 3500); }
+  renderFavToggle();
   renderList();
   if (state.openId) renderDetail(state.openId);
 }
@@ -503,15 +518,16 @@ function bindEvents() {
   });
 
   $('#themeToggle').addEventListener('click', () => {
-    state.theme = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
+    state.theme = effectiveScheme() === 'dark' ? 'light' : 'dark';
     saveTheme(state.theme);
     haptic();
     applyTheme();
     renderThemeToggle();
+    renderFiltersPanel();
   });
-  onTelegramThemeChanged(() => { if (state.theme === 'auto') applyTheme(); });
+  onTelegramThemeChanged(() => { if (state.theme === 'auto') { applyTheme(); renderThemeToggle(); } });
   window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
-    if (state.theme === 'auto') applyTheme();
+    if (state.theme === 'auto') { applyTheme(); renderThemeToggle(); }
   });
 
   // Картинка не завантажилась — ховаємо її, щоб не було порожньої рамки.
@@ -551,6 +567,14 @@ function bindEvents() {
     const periodBtn = e.target.closest('[data-period]');
     if (periodBtn) { state.period = periodBtn.dataset.period; haptic(); refresh(); return; }
 
+    if (e.target.closest('#themeAuto')) {
+      state.theme = 'auto';
+      saveTheme('auto');
+      applyTheme();
+      renderThemeToggle();
+      renderFiltersPanel();
+      return;
+    }
     if (e.target.closest('#resetBtn') || e.target.closest('#resetAll')) { resetFilters(); return; }
     if (e.target.closest('#moreBtn')) { state.shown += CONFIG.pageSize; renderList(); return; }
     if (e.target.closest('#closeDetail')) { if (!isTelegram && history.state?.repo) history.back(); else closeDetail(); return; }
@@ -619,7 +643,7 @@ function resetFilters(render = true) {
 async function start() {
   initTelegram();
   const savedTheme = loadTheme();
-  state.theme = THEMES.includes(savedTheme) ? savedTheme : 'dark';
+  state.theme = THEMES.includes(savedTheme) ? savedTheme : 'auto';
   state.showImages = loadShowImages();
   applyTheme();
   renderThemeToggle();
