@@ -73,7 +73,7 @@
         "claude-code",
         "codex",
         "cursor",
-        "gemini-cli"
+        "antigravity"
       ],
       "language": "TypeScript",
       "license": "Apache-2.0",
@@ -127,7 +127,7 @@
         "claude-code",
         "cursor",
         "codex",
-        "gemini-cli",
+        "antigravity",
         "copilot"
       ],
       "language": "JavaScript",
@@ -331,7 +331,7 @@
         "claude-code",
         "codex",
         "cursor",
-        "gemini-cli",
+        "antigravity",
         "any-mcp"
       ],
       "language": "TypeScript",
