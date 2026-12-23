@@ -22,8 +22,8 @@
       ],
       "language": "Rust",
       "license": "Apache-2.0",
-      "stars": 6034,
-      "stars_gain_day": 379,
+      "stars": 6039,
+      "stars_gain_day": 380,
       "quality": {
         "level": "raw",
         "note": {
@@ -48,11 +48,12 @@
         },
         {
           "date": "2026-12-23",
-          "stars": 6034
+          "stars": 6039
         }
       ],
       "forks": 749,
-      "open_issues": 71
+      "open_issues": 71,
+      "image": "https://repository-images.githubusercontent.com/1486665636/975339f9-79a4-4542-9bd7-7bb284deba36"
     },
     {
       "id": "heygen-com__hyperframes",
@@ -76,8 +77,8 @@
       ],
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "stars": 112796,
-      "stars_gain_day": 1100,
+      "stars": 112806,
+      "stars_gain_day": 1101,
       "quality": {
         "level": "ready",
         "note": {
@@ -92,7 +93,7 @@
         "remotion"
       ],
       "added_at": "2026-12-15",
-      "pushed_at": "2026-12-23T20:02:27Z",
+      "pushed_at": "2026-12-23T20:19:27Z",
       "archived": false,
       "stars_history": [
         {
@@ -101,11 +102,12 @@
         },
         {
           "date": "2026-12-23",
-          "stars": 112796
+          "stars": 112806
         }
       ],
       "forks": 10618,
-      "open_issues": 324
+      "open_issues": 324,
+      "image": "https://repository-images.githubusercontent.com/1177402105/22efe22c-0a60-4b45-90ef-316575d95375"
     },
     {
       "id": "mksglu__context-mode",
@@ -130,7 +132,7 @@
       ],
       "language": "JavaScript",
       "license": "Elastic-2.0",
-      "stars": 44129,
+      "stars": 44131,
       "stars_gain_day": 479,
       "quality": {
         "level": "ready",
@@ -155,11 +157,12 @@
         },
         {
           "date": "2026-12-23",
-          "stars": 44129
+          "stars": 44131
         }
       ],
       "forks": 2908,
-      "open_issues": 38
+      "open_issues": 38,
+      "image": null
     },
     {
       "id": "wrong-nebula__sculta",
@@ -182,8 +185,8 @@
       ],
       "language": "Rust",
       "license": "GPL-3.0",
-      "stars": 36767,
-      "stars_gain_day": 1321,
+      "stars": 36772,
+      "stars_gain_day": 1322,
       "quality": {
         "level": "raw",
         "note": {
@@ -207,11 +210,12 @@
         },
         {
           "date": "2026-12-23",
-          "stars": 36767
+          "stars": 36772
         }
       ],
-      "forks": 2820,
-      "open_issues": 211
+      "forks": 2821,
+      "open_issues": 211,
+      "image": null
     },
     {
       "id": "xikhar__pixelcore",
@@ -231,7 +235,7 @@
       ],
       "language": "JavaScript",
       "license": "MIT",
-      "stars": 3511,
+      "stars": 3512,
       "stars_gain_day": 64,
       "quality": {
         "level": "raw",
@@ -256,11 +260,12 @@
         },
         {
           "date": "2026-12-23",
-          "stars": 3511
+          "stars": 3512
         }
       ],
       "forks": 266,
-      "open_issues": 2
+      "open_issues": 2,
+      "image": null
     },
     {
       "id": "KeygraphHQ__shannon",
@@ -277,7 +282,7 @@
       "compat": [],
       "language": "TypeScript",
       "license": "AGPL-3.0",
-      "stars": 55151,
+      "stars": 55152,
       "stars_gain_day": 144,
       "quality": {
         "level": "ready",
@@ -302,11 +307,12 @@
         },
         {
           "date": "2026-12-23",
-          "stars": 55151
+          "stars": 55152
         }
       ],
       "forks": 6493,
-      "open_issues": 32
+      "open_issues": 32,
+      "image": null
     },
     {
       "id": "paperclipai__paperclip",
@@ -330,7 +336,7 @@
       ],
       "language": "TypeScript",
       "license": "MIT",
-      "stars": 123932,
+      "stars": 123935,
       "stars_gain_day": 254,
       "quality": {
         "level": "ready",
@@ -345,7 +351,7 @@
         "management"
       ],
       "added_at": "2026-12-15",
-      "pushed_at": "2026-12-23T20:07:47Z",
+      "pushed_at": "2026-12-23T20:23:16Z",
       "archived": false,
       "stars_history": [
         {
@@ -354,11 +360,12 @@
         },
         {
           "date": "2026-12-23",
-          "stars": 123932
+          "stars": 123935
         }
       ],
       "forks": 20698,
-      "open_issues": 6968
+      "open_issues": 6966,
+      "image": null
     },
     {
       "id": "arjun988__blender-skills",
@@ -410,7 +417,8 @@
         }
       ],
       "forks": 764,
-      "open_issues": 11
+      "open_issues": 11,
+      "image": null
     },
     {
       "id": "MervinPraison__PraisonAI",
@@ -449,7 +457,7 @@
         "python"
       ],
       "added_at": "2026-12-15",
-      "pushed_at": "2026-12-23T19:57:07Z",
+      "pushed_at": "2026-12-23T20:24:11Z",
       "archived": false,
       "stars_history": [
         {
@@ -462,7 +470,8 @@
         }
       ],
       "forks": 1753,
-      "open_issues": 285
+      "open_issues": 291,
+      "image": null
     },
     {
       "id": "Jakeschincariol__youtube-agent-skill",
@@ -509,8 +518,9 @@
           "stars": 11207
         }
       ],
-      "forks": 2928,
-      "open_issues": 177
+      "forks": 2929,
+      "open_issues": 177,
+      "image": null
     },
     {
       "id": "Marker-Inc-Korea__AutoRAG",
@@ -562,7 +572,8 @@
         }
       ],
       "forks": 572,
-      "open_issues": 171
+      "open_issues": 171,
+      "image": "https://repository-images.githubusercontent.com/741450201/ee7ce1b2-3cde-47ff-8b0e-64741ba318ae"
     },
     {
       "id": "microsoft__TokenEconomizer",
@@ -613,7 +624,8 @@
         }
       ],
       "forks": 707,
-      "open_issues": 48
+      "open_issues": 48,
+      "image": null
     }
   ]
 }
