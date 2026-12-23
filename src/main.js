@@ -1,0 +1,557 @@
+import './style.css';
+import { CONFIG, miniAppLink } from './config.js';
+import { t, detectLang, formatNumber, formatDate, LANGS } from './i18n.js';
+import {
+  isTelegram, initTelegram, tgLanguageCode, startParam, openLink, openTelegramLink,
+  haptic, showBack, hideBack,
+} from './telegram.js';
+import { loadFavorites, saveFavorites, loadLang, saveLang } from './storage.js';
+import { buildIndex, searchIds } from './search.js';
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+}[c]));
+
+const GROUPS = ['categories', 'types', 'compat', 'quality', 'langs'];
+const DAY = 86400000;
+
+const state = {
+  lang: 'uk',
+  query: '',
+  categories: new Set(),
+  types: new Set(),
+  compat: new Set(),
+  quality: new Set(),
+  langs: new Set(),
+  period: 'all',
+  sort: 'added',
+  onlyFav: false,
+  hideSuspicious: false,
+  filtersOpen: false,
+  shown: CONFIG.pageSize,
+  openId: null,
+};
+
+let data = { repos: [], updated_at: null };
+let taxonomy = { categories: {}, types: {}, compat: {}, quality: {} };
+let byId = new Map();
+let index = null;
+let favorites = new Set();
+
+// ---------- дані ----------
+
+async function loadData() {
+  const v = Date.now().toString(36).slice(0, -3); // кеш живе ~1 хв
+  const [reposRes, taxRes] = await Promise.all([
+    fetch(`./data/repos.json?v=${v}`),
+    fetch(`./data/taxonomy.json?v=${v}`),
+  ]);
+  if (!reposRes.ok || !taxRes.ok) throw new Error('load failed');
+  data = await reposRes.json();
+  taxonomy = await taxRes.json();
+  for (const r of data.repos) {
+    r._growth = dailyGrowth(r);
+    r._added = Date.parse(r.added_at) || 0;
+    r._pushed = Date.parse(r.pushed_at) || 0;
+  }
+  byId = new Map(data.repos.map((r) => [r.id, r]));
+  index = buildIndex(data.repos, taxonomy);
+}
+
+// Середній приріст зірок за день за останні ~7 днів історії; інакше — денний приріст з добірки.
+function dailyGrowth(r) {
+  const h = (r.stars_history || []).filter((p) => p && p.date && p.stars != null)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (h.length >= 2) {
+    const last = h[h.length - 1];
+    const lastT = Date.parse(last.date);
+    const base = h.find((p) => lastT - Date.parse(p.date) <= 7 * DAY) || h[0];
+    const days = (lastT - Date.parse(base.date)) / DAY;
+    if (days >= 1) return Math.round((last.stars - base.stars) / days);
+  }
+  return r.stars_gain_day ?? null;
+}
+
+function label(group, key) {
+  return taxonomy[group]?.[key]?.[state.lang] || key;
+}
+
+// ---------- фільтрація ----------
+
+function matches(r, skipGroup) {
+  if (state.onlyFav && !favorites.has(r.id)) return false;
+  if (state.hideSuspicious && r.quality?.level === 'suspicious') return false;
+  if (state.period !== 'all') {
+    const days = Number(state.period);
+    if (!r._added || Date.now() - r._added > days * DAY) return false;
+  }
+  const test = (group, values) => {
+    if (skipGroup === group) return true;
+    const set = state[group];
+    if (set.size === 0) return true;
+    return values.some((v) => set.has(v));
+  };
+  return test('categories', r.categories || [])
+    && test('types', [r.type])
+    && test('compat', r.compat || [])
+    && test('quality', [r.quality?.level])
+    && test('langs', [r.language || '—']);
+}
+
+function computeResults() {
+  const hits = searchIds(index, state.query);
+  let list = data.repos.filter((r) => (!hits || hits.has(r.id)) && matches(r));
+  const sort = hits && state.sort === 'relevance' ? 'relevance' : state.sort;
+  const cmp = {
+    relevance: (a, b) => hits.get(a.id) - hits.get(b.id),
+    added: (a, b) => b._added - a._added || (b._growth ?? 0) - (a._growth ?? 0),
+    stars: (a, b) => (b.stars ?? 0) - (a.stars ?? 0),
+    growth: (a, b) => (b._growth ?? -1) - (a._growth ?? -1),
+    updated: (a, b) => b._pushed - a._pushed || b._added - a._added,
+  }[sort] || (() => 0);
+  list = list.slice().sort(cmp);
+  return { list, hits };
+}
+
+function facetCounts(group, getValues) {
+  const hits = searchIds(index, state.query);
+  const counts = new Map();
+  for (const r of data.repos) {
+    if (hits && !hits.has(r.id)) continue;
+    if (!matches(r, group)) continue;
+    for (const v of getValues(r)) counts.set(v, (counts.get(v) || 0) + 1);
+  }
+  return counts;
+}
+
+function activeFilterCount() {
+  let n = 0;
+  for (const g of GROUPS) if (g !== 'categories') n += state[g].size;
+  if (state.period !== 'all') n++;
+  if (state.hideSuspicious) n++;
+  return n;
+}
+
+// ---------- рендер ----------
+
+function renderStatic() {
+  document.documentElement.lang = state.lang;
+  document.title = t(state.lang, 'title');
+  $('#title').textContent = t(state.lang, 'title');
+  $('#search').placeholder = t(state.lang, 'searchPlaceholder');
+  $('#langToggle').textContent = state.lang === 'uk' ? 'EN' : 'UA';
+  $('#langToggle').setAttribute('aria-label', state.lang === 'uk' ? 'English' : 'Українська');
+  $('#sortLabel').textContent = t(state.lang, 'sort');
+  const sorts = ['added', 'stars', 'growth', 'updated'];
+  if (state.query.trim()) sorts.unshift('relevance');
+  $('#sort').innerHTML = sorts
+    .map((s) => `<option value="${s}" ${s === state.sort ? 'selected' : ''}>${esc(t(state.lang, 'sort_' + s))}</option>`)
+    .join('');
+  renderFooter();
+}
+
+function renderFavToggle() {
+  const b = $('#favToggle');
+  b.textContent = state.onlyFav ? '★' : '☆';
+  b.setAttribute('aria-pressed', String(state.onlyFav));
+  b.title = t(state.lang, 'onlyFavorites');
+  b.setAttribute('aria-label', t(state.lang, 'onlyFavorites'));
+  b.classList.toggle('on', state.onlyFav);
+}
+
+function chip(group, value, text, count, active) {
+  const disabled = !active && count === 0;
+  return `<button type="button" class="chip${active ? ' on' : ''}" data-group="${group}" data-value="${esc(value)}" ${disabled ? 'disabled' : ''} aria-pressed="${active}">${esc(text)}${count != null ? `<span class="count">${count}</span>` : ''}</button>`;
+}
+
+function renderCategoryChips() {
+  const counts = facetCounts('categories', (r) => r.categories || []);
+  const keys = Object.keys(taxonomy.categories)
+    .filter((k) => data.repos.some((r) => r.categories?.includes(k)));
+  const allOn = state.categories.size === 0;
+  $('#catChips').innerHTML =
+    `<button type="button" class="chip${allOn ? ' on' : ''}" data-group="categories" data-value="" aria-pressed="${allOn}">${esc(t(state.lang, 'all'))}</button>` +
+    keys.map((k) => chip('categories', k, label('categories', k), counts.get(k) || 0, state.categories.has(k))).join('');
+}
+
+function renderFiltersPanel() {
+  const btn = $('#filtersBtn');
+  const n = activeFilterCount();
+  btn.innerHTML = `${esc(t(state.lang, 'filters'))}${n ? ` <span class="badge">${n}</span>` : ''} <span class="caret">${state.filtersOpen ? '▴' : '▾'}</span>`;
+  btn.setAttribute('aria-expanded', String(state.filtersOpen));
+  const panel = $('#filtersPanel');
+  panel.hidden = !state.filtersOpen;
+  if (!state.filtersOpen) return;
+
+  const section = (title, html) => `<section class="f-group"><h3>${esc(title)}</h3><div class="chip-wrap">${html}</div></section>`;
+  const used = (field) => new Set(data.repos.flatMap((r) => [].concat(field(r) ?? [])));
+
+  const typeCounts = facetCounts('types', (r) => [r.type]);
+  const compatCounts = facetCounts('compat', (r) => r.compat || []);
+  const qualCounts = facetCounts('quality', (r) => [r.quality?.level]);
+  const langCounts = facetCounts('langs', (r) => [r.language || '—']);
+  const usedTypes = used((r) => r.type);
+  const usedCompat = used((r) => r.compat);
+  const usedQual = used((r) => r.quality?.level);
+  const langs = [...used((r) => r.language || '—')].sort((a, b) => (a === '—') - (b === '—') || a.localeCompare(b));
+
+  panel.innerHTML = [
+    section(t(state.lang, 'type'), Object.keys(taxonomy.types).filter((k) => usedTypes.has(k))
+      .map((k) => chip('types', k, label('types', k), typeCounts.get(k) || 0, state.types.has(k))).join('')),
+    section(t(state.lang, 'compat'), Object.keys(taxonomy.compat).filter((k) => usedCompat.has(k))
+      .map((k) => chip('compat', k, label('compat', k), compatCounts.get(k) || 0, state.compat.has(k))).join('')),
+    section(t(state.lang, 'quality'), Object.keys(taxonomy.quality).filter((k) => usedQual.has(k))
+      .map((k) => chip('quality', k, label('quality', k), qualCounts.get(k) || 0, state.quality.has(k))).join('')),
+    section(t(state.lang, 'language'), langs
+      .map((k) => chip('langs', k, k === '—' ? t(state.lang, 'unknown') : k, langCounts.get(k) || 0, state.langs.has(k))).join('')),
+    section(t(state.lang, 'added'), ['all', '7', '30']
+      .map((p) => `<button type="button" class="chip${state.period === p ? ' on' : ''}" data-period="${p}" aria-pressed="${state.period === p}">${esc(t(state.lang, 'period_' + p))}</button>`).join('')),
+    `<section class="f-group f-row">
+       <label class="switch"><input type="checkbox" id="hideSusp" ${state.hideSuspicious ? 'checked' : ''}/> <span>${esc(t(state.lang, 'hideSuspicious'))}</span></label>
+       <button type="button" class="link-btn" id="resetBtn">${esc(t(state.lang, 'reset'))}</button>
+     </section>`,
+  ].join('');
+}
+
+function qualityBadge(r) {
+  const lvl = r.quality?.level;
+  if (!lvl) return '';
+  const tone = taxonomy.quality[lvl]?.tone || 'mid';
+  return `<span class="q q-${tone}">${esc(label('quality', lvl))}</span>`;
+}
+
+function growthText(r) {
+  if (r._growth == null || r._growth <= 0) return '';
+  return `<span class="growth">+${formatNumber(r._growth, state.lang)} ${esc(t(state.lang, 'perDay'))}</span>`;
+}
+
+function card(r) {
+  const fav = favorites.has(r.id);
+  const [owner, name] = r.full_name.split('/');
+  const desc = r.description?.[state.lang] || r.description?.en || '';
+  return `<article class="card${r.quality?.level === 'suspicious' ? ' warn' : ''}" data-id="${esc(r.id)}" tabindex="0">
+    <div class="card-head">
+      <div class="card-title"><span class="owner">${esc(owner)}/</span><span class="name">${esc(name)}</span></div>
+      <button type="button" class="fav-btn${fav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${esc(t(state.lang, fav ? 'removeFav' : 'addFav'))}">${fav ? '★' : '☆'}</button>
+    </div>
+    <p class="desc">${esc(desc)}</p>
+    <div class="meta">
+      <span class="stars">⭐ ${formatNumber(r.stars, state.lang)}</span>
+      ${growthText(r)}
+      ${qualityBadge(r)}
+      <span class="tag">${esc(label('types', r.type))}</span>
+      ${(r.categories || []).slice(0, 3).map((c) => `<span class="tag soft">${esc(label('categories', c))}</span>`).join('')}
+    </div>
+  </article>`;
+}
+
+function renderList() {
+  const { list } = computeResults();
+  const visible = list.slice(0, state.shown);
+  $('#summary').innerHTML = `<span>${esc(t(state.lang, 'found', list.length))}</span>${
+    (state.query || state.categories.size || activeFilterCount() || state.onlyFav)
+      ? `<button type="button" class="link-btn" id="resetAll">${esc(t(state.lang, 'reset'))}</button>` : ''}`;
+  if (list.length === 0) {
+    $('#list').innerHTML = `<div class="empty">${esc(t(state.lang, state.onlyFav && favorites.size === 0 ? 'emptyFav' : 'empty'))}</div>`;
+  } else {
+    $('#list').innerHTML = visible.map(card).join('');
+  }
+  $('#more').innerHTML = list.length > visible.length
+    ? `<button type="button" class="more-btn" id="moreBtn">${esc(t(state.lang, 'showMore'))} (${list.length - visible.length})</button>` : '';
+}
+
+function renderFooter() {
+  const ch = CONFIG.channels[state.lang];
+  const date = formatDate(data.updated_at, state.lang);
+  $('#footer').innerHTML = `
+    ${date ? `<span>${esc(t(state.lang, 'updated', date))}</span>` : ''}
+    ${ch ? `<a href="https://t.me/${esc(ch)}" data-tg-link="https://t.me/${esc(ch)}">${esc(t(state.lang, 'channel'))}: @${esc(ch)}</a>` : ''}`;
+}
+
+function renderAll() {
+  renderStatic();
+  renderFavToggle();
+  renderCategoryChips();
+  renderFiltersPanel();
+  renderList();
+  if (state.openId) renderDetail(state.openId);
+}
+
+function refresh({ resetPaging = true } = {}) {
+  if (resetPaging) state.shown = CONFIG.pageSize;
+  renderCategoryChips();
+  renderFiltersPanel();
+  renderList();
+  syncUrl();
+}
+
+// ---------- картка репо ----------
+
+function fact(name, value) {
+  return `<div class="fact"><dt>${esc(name)}</dt><dd>${value}</dd></div>`;
+}
+
+function renderDetail(id) {
+  const r = byId.get(id);
+  const el = $('#detail');
+  if (!r) { closeDetail(); return; }
+  const fav = favorites.has(r.id);
+  const L = state.lang;
+  const unknown = esc(t(L, 'unknown'));
+  el.innerHTML = `
+    <div class="sheet">
+      <div class="sheet-top">
+        <button type="button" class="icon-btn" id="closeDetail" aria-label="${esc(t(L, 'back'))}">←</button>
+        <button type="button" class="fav-btn big${fav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${esc(t(L, fav ? 'removeFav' : 'addFav'))}">${fav ? '★' : '☆'}</button>
+      </div>
+      <h2><span class="owner">${esc(r.full_name.split('/')[0])}/</span>${esc(r.full_name.split('/')[1])}</h2>
+      <div class="meta">${qualityBadge(r)}<span class="tag">${esc(label('types', r.type))}</span>${r.archived ? `<span class="q q-bad">${esc(t(L, 'archived'))}</span>` : ''}</div>
+      <p class="lead">${esc(r.description?.[L] || r.description?.en || '')}</p>
+      ${r.quality?.note ? `<div class="note q-box-${esc(taxonomy.quality[r.quality.level]?.tone || 'mid')}"><b>${esc(t(L, 'whyScore'))}</b><p>${esc(r.quality.note[L] || r.quality.note.en || '')}</p><small>${esc(t(L, 'scoreDisclaimer'))}</small></div>` : ''}
+      <dl class="facts">
+        ${fact(t(L, 'stars'), `⭐ ${formatNumber(r.stars, L)}`)}
+        ${fact(t(L, 'growth'), r._growth != null ? `+${formatNumber(r._growth, L)} ${esc(t(L, 'perDay'))}` : unknown)}
+        ${fact(t(L, 'language'), esc(r.language || t(L, 'unknown')))}
+        ${fact(t(L, 'license'), esc(r.license || t(L, 'unknown')))}
+        ${fact(t(L, 'lastCommit'), esc(formatDate(r.pushed_at, L) || t(L, 'unknown')))}
+        ${fact(t(L, 'addedAt'), esc(formatDate(r.added_at, L) || t(L, 'unknown')))}
+      </dl>
+      <h3>${esc(t(L, 'categories'))}</h3>
+      <div class="chip-wrap">${(r.categories || []).map((c) => `<button type="button" class="chip" data-jump-cat="${esc(c)}">${esc(label('categories', c))}</button>`).join('')}</div>
+      ${(r.compat || []).length ? `<h3>${esc(t(L, 'compat'))}</h3><div class="chip-wrap">${r.compat.map((c) => `<span class="tag">${esc(label('compat', c))}</span>`).join('')}</div>` : ''}
+      ${(r.tags || []).length ? `<h3>${esc(t(L, 'tags'))}</h3><div class="chip-wrap">${r.tags.map((x) => `<button type="button" class="tag soft" data-jump-q="${esc(x)}">#${esc(x)}</button>`).join('')}</div>` : ''}
+      <div class="actions">
+        <button type="button" class="primary" id="openGh">${esc(t(L, 'openGithub'))}</button>
+        <button type="button" class="secondary" id="shareBtn">${esc(t(L, isTelegram ? 'share' : 'copyLink'))}</button>
+      </div>
+    </div>`;
+  el.hidden = false;
+  document.body.classList.add('locked');
+  el.scrollTop = 0;
+  showBack(closeDetail);
+  $('#openGh').onclick = () => openLink(r.url);
+  $('#shareBtn').onclick = () => shareRepo(r);
+}
+
+function openDetail(id, { push = true } = {}) {
+  if (!byId.has(id)) return;
+  state.openId = id;
+  renderDetail(id);
+  if (push && !isTelegram) {
+    try { history.pushState({ repo: id }, '', urlFor({ repo: id })); } catch { /* sandboxed frame */ }
+  }
+}
+
+function closeDetail() {
+  if (!state.openId) return;
+  state.openId = null;
+  $('#detail').hidden = true;
+  document.body.classList.remove('locked');
+  hideBack();
+  syncUrl();
+}
+
+function shareRepo(r) {
+  const link = CONFIG.botUsername && CONFIG.botUsername !== 'your_bot'
+    ? miniAppLink(r.id)
+    : urlFor({ repo: r.id }, true);
+  const text = `${r.full_name}: ${r.description?.[state.lang] || ''}`;
+  if (isTelegram) {
+    openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
+  } else if (navigator.share) {
+    navigator.share({ title: r.full_name, text, url: link }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(link).then(() => toast(t(state.lang, 'copied')));
+  }
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 1800);
+}
+
+// ---------- URL (для браузера й посилань) ----------
+
+function urlFor(extra = {}, absolute = false) {
+  const p = new URLSearchParams();
+  if (state.lang) p.set('lang', state.lang);
+  if (extra.repo) p.set('repo', extra.repo);
+  const rel = `${location.pathname}?${p.toString()}`;
+  return absolute ? `${location.origin}${rel}` : rel;
+}
+
+function syncUrl() {
+  if (isTelegram) return;
+  const p = new URLSearchParams();
+  p.set('lang', state.lang);
+  if (state.query) p.set('q', state.query);
+  if (state.categories.size) p.set('cat', [...state.categories].join(','));
+  if (state.openId) p.set('repo', state.openId);
+  try { history.replaceState(history.state, '', `${location.pathname}?${p.toString()}`); } catch { /* sandboxed frame */ }
+}
+
+function applyStartParam() {
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('q')) state.query = qs.get('q');
+  if (qs.get('cat')) qs.get('cat').split(',').forEach((c) => taxonomy.categories[c] && state.categories.add(c));
+  const sp = startParam();
+  if (!sp) return;
+  if (byId.has(sp)) { state.openId = sp; return; }
+  // Формати: cat-mcp, fav, q-blender
+  if (sp.startsWith('cat-') && taxonomy.categories[sp.slice(4)]) state.categories.add(sp.slice(4));
+  else if (sp === 'fav') state.onlyFav = true;
+  else if (sp.startsWith('q-')) state.query = sp.slice(2).replace(/_/g, ' ');
+}
+
+// ---------- події ----------
+
+function toggleFav(id) {
+  if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+  haptic('light');
+  saveFavorites(favorites);
+  renderList();
+  if (state.openId) renderDetail(state.openId);
+}
+
+function bindEvents() {
+  let timer;
+  $('#search').addEventListener('input', (e) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const hadQuery = !!state.query.trim();
+      state.query = e.target.value;
+      const hasQuery = !!state.query.trim();
+      if (hasQuery && !hadQuery && state.sort === 'added') state.sort = 'relevance';
+      if (!hasQuery && state.sort === 'relevance') state.sort = 'added';
+      renderStatic();
+      refresh();
+    }, 120);
+  });
+  $('#search').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+
+  $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; refresh(); });
+
+  $('#langToggle').addEventListener('click', () => {
+    state.lang = state.lang === 'uk' ? 'en' : 'uk';
+    saveLang(state.lang);
+    haptic();
+    renderAll();
+    syncUrl();
+  });
+
+  $('#favToggle').addEventListener('click', () => {
+    state.onlyFav = !state.onlyFav;
+    haptic();
+    renderFavToggle();
+    refresh();
+  });
+
+  $('#filtersBtn').addEventListener('click', () => {
+    state.filtersOpen = !state.filtersOpen;
+    renderFiltersPanel();
+  });
+
+  document.addEventListener('click', (e) => {
+    const favBtn = e.target.closest('[data-fav]');
+    if (favBtn) { e.stopPropagation(); toggleFav(favBtn.dataset.fav); return; }
+
+    const chipBtn = e.target.closest('.chip[data-group]');
+    if (chipBtn) {
+      const { group, value } = chipBtn.dataset;
+      if (group === 'categories' && value === '') state.categories.clear();
+      else if (state[group].has(value)) state[group].delete(value);
+      else state[group].add(value);
+      haptic();
+      refresh();
+      return;
+    }
+    const periodBtn = e.target.closest('[data-period]');
+    if (periodBtn) { state.period = periodBtn.dataset.period; haptic(); refresh(); return; }
+
+    if (e.target.closest('#resetBtn') || e.target.closest('#resetAll')) { resetFilters(); return; }
+    if (e.target.closest('#moreBtn')) { state.shown += CONFIG.pageSize; renderList(); return; }
+    if (e.target.closest('#closeDetail')) { if (!isTelegram && history.state?.repo) history.back(); else closeDetail(); return; }
+
+    const jumpCat = e.target.closest('[data-jump-cat]');
+    if (jumpCat) {
+      resetFilters(false);
+      state.categories.add(jumpCat.dataset.jumpCat);
+      closeDetail();
+      refresh();
+      return;
+    }
+    const jumpQ = e.target.closest('[data-jump-q]');
+    if (jumpQ) {
+      resetFilters(false);
+      state.query = jumpQ.dataset.jumpQ;
+      $('#search').value = state.query;
+      state.sort = 'relevance';
+      closeDetail();
+      renderStatic();
+      refresh();
+      return;
+    }
+    const tgLink = e.target.closest('[data-tg-link]');
+    if (tgLink) { e.preventDefault(); openTelegramLink(tgLink.dataset.tgLink); return; }
+
+    const cardEl = e.target.closest('.card[data-id]');
+    if (cardEl) openDetail(cardEl.dataset.id);
+  });
+
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'hideSusp') { state.hideSuspicious = e.target.checked; refresh(); }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.openId) closeDetail();
+    if (e.key === 'Enter' && e.target.matches?.('.card[data-id]')) openDetail(e.target.dataset.id);
+  });
+
+  window.addEventListener('popstate', () => {
+    const repo = new URLSearchParams(location.search).get('repo');
+    if (repo && byId.has(repo)) openDetail(repo, { push: false });
+    else closeDetail();
+  });
+}
+
+function resetFilters(render = true) {
+  for (const g of GROUPS) state[g].clear();
+  state.period = 'all';
+  state.hideSuspicious = false;
+  state.onlyFav = false;
+  state.query = '';
+  $('#search').value = '';
+  if (state.sort === 'relevance') state.sort = 'added';
+  if (render) { renderStatic(); renderFavToggle(); refresh(); }
+}
+
+// ---------- старт ----------
+
+async function start() {
+  initTelegram();
+  const saved = loadLang();
+  state.lang = new URLSearchParams(location.search).get('lang') && LANGS.includes(new URLSearchParams(location.search).get('lang'))
+    ? new URLSearchParams(location.search).get('lang')
+    : (LANGS.includes(saved) ? saved : detectLang(tgLanguageCode()));
+  renderStatic();
+  $('#list').innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+  try {
+    [favorites] = await Promise.all([loadFavorites(), loadData()]);
+  } catch (err) {
+    console.error(err);
+    $('#list').innerHTML = `<div class="empty">${esc(t(state.lang, 'loadError'))}<br><button type="button" class="more-btn" onclick="location.reload()">${esc(t(state.lang, 'retry'))}</button></div>`;
+    return;
+  }
+  applyStartParam();
+  if (state.query) { $('#search').value = state.query; state.sort = 'relevance'; }
+  bindEvents();
+  renderAll();
+  syncUrl();
+}
+
+start();

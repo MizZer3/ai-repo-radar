@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Каталог репо для AI-агентів</title>
+    <meta name="description" content="Пошук і фільтри по GitHub-репо для AI-агентів, skills і MCP" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <!-- Telegram Mini Apps SDK: дає тему, мову, CloudStorage, BackButton. Поза Telegram нічого не ламає. -->
+    <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <div class="top-row">
+          <h1 id="title"></h1>
+          <div class="top-actions">
+            <button id="favToggle" class="icon-btn" type="button" aria-pressed="false"></button>
+            <button id="langToggle" class="pill-btn" type="button"></button>
+          </div>
+        </div>
+        <div class="search-row">
+          <input id="search" type="search" autocomplete="off" enterkeyhint="search" />
+        </div>
+        <div id="catChips" class="chip-row" role="toolbar"></div>
+        <div class="toolbar">
+          <button id="filtersBtn" class="pill-btn" type="button" aria-expanded="false"></button>
+          <label class="sort">
+            <span id="sortLabel" class="visually-hidden"></span>
+            <select id="sort"></select>
+          </label>
+        </div>
+        <div id="filtersPanel" class="filters" hidden></div>
+      </header>
+      <main>
+        <div id="summary" class="summary"></div>
+        <div id="list" class="list" aria-live="polite"></div>
+        <div id="more"></div>
+      </main>
+      <footer id="footer" class="footer"></footer>
+    </div>
+    <div id="detail" class="detail" hidden role="dialog" aria-modal="true"></div>
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

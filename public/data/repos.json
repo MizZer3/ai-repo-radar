@@ -1,0 +1,547 @@
+{
+  "updated_at": "2026-12-15",
+  "repos": [
+    {
+      "id": "sai2fast__zword",
+      "full_name": "sai2fast/zword",
+      "url": "https://github.com/sai2fast/zword",
+      "description": {
+        "uk": "Рушій реверс-інжинірингу для AI-агентів: розбирає програми, бібліотеки й прошивки на C-псевдокод, показує виклики й перехресні посилання. Є CLI і MCP-сервер.",
+        "en": "Reverse engineering engine for AI agents: decompiles programs, libraries and firmware into C pseudocode with callers and cross-references. Ships as a CLI and an MCP server."
+      },
+      "categories": [
+        "reverse-engineering",
+        "security",
+        "mcp"
+      ],
+      "type": "tool",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "stars": 3000,
+      "stars_gain_day": null,
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Дуже молодий проєкт: перший реліз 7 грудня і близько десятка комітів. Порівняння з IDA Pro і Ghidra зроблене самими авторами.",
+          "en": "Very young project: first release on Dec 7 and about a dozen commits. The comparison with IDA Pro and Ghidra comes from the authors' own run."
+        }
+      },
+      "tags": [
+        "decompiler",
+        "binary",
+        "firmware",
+        "ida",
+        "ghidra"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 3000
+        }
+      ]
+    },
+    {
+      "id": "heygen-com__hyperframes",
+      "full_name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": {
+        "uk": "Відкритий AI-відеоредактор від HeyGen: агент пише відео як HTML з анімаціями, а рушій рендерить його в MP4. Є редактор і скіли для агентів.",
+        "en": "Open-source AI video editor from HeyGen: the agent writes a video as animated HTML and the engine renders it to MP4. Comes with an editor and agent skills."
+      },
+      "categories": [
+        "video",
+        "skills",
+        "mcp"
+      ],
+      "type": "framework",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 104000,
+      "stars_gain_day": 1514,
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Великий проєкт компанії HeyGen: тисячі комітів, ліцензія Apache-2.0, документація для агентів.",
+          "en": "Large project backed by HeyGen: thousands of commits, Apache-2.0 license, docs for agents."
+        }
+      },
+      "tags": [
+        "html-to-video",
+        "mp4",
+        "animation",
+        "remotion"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 104000
+        }
+      ]
+    },
+    {
+      "id": "mksglu__context-mode",
+      "full_name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": {
+        "uk": "Плагін і MCP-сервер, що не пускає сирий вивід інструментів у контекст кодинг-агента і зберігає стан сесії. Працює з 17 платформами.",
+        "en": "Plugin and MCP server that keeps raw tool output out of a coding agent's context and saves session state. Works with 17 platforms."
+      },
+      "categories": [
+        "coding-agents",
+        "tokens",
+        "mcp"
+      ],
+      "type": "plugin",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "gemini-cli",
+        "copilot"
+      ],
+      "language": null,
+      "license": "Elastic-2.0",
+      "stars": 40300,
+      "stars_gain_day": 1527,
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Активна розробка, понад 2 тис. комітів, докладна документація. Ліцензія Elastic 2.0: для себе вільно, але не можна продавати як хмарний сервіс.",
+          "en": "Active development, over 2k commits, detailed docs. Elastic 2.0 license: free for your own use, but you can't resell it as a hosted service."
+        }
+      },
+      "tags": [
+        "context",
+        "compaction",
+        "hooks",
+        "memory"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 40300
+        }
+      ]
+    },
+    {
+      "id": "wrong-nebula__sculta",
+      "full_name": "wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "description": {
+        "uk": "Легкий 3D-рушій на Rust (1,2 МБ) для AI-агентів замість headless Blender. Моделювання через CLI, WASM або MCP-сервер, експорт у GLB, STEP і 3MF.",
+        "en": "Lightweight Rust 3D engine (1.2 MB) for AI agents instead of headless Blender. Model through a CLI, WASM or an MCP server, export to GLB, STEP and 3MF."
+      },
+      "categories": [
+        "3d",
+        "mcp"
+      ],
+      "type": "engine",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "any-mcp"
+      ],
+      "language": "Rust",
+      "license": "GPL-3.0",
+      "stars": 26200,
+      "stars_gain_day": null,
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Близько 300 комітів, є CLI, WASM і MCP, але ще жодного релізу і багато відкритих issues. Ліцензія GPL-3.0.",
+          "en": "About 300 commits with a CLI, WASM and MCP, but no release yet and many open issues. GPL-3.0 license."
+        }
+      },
+      "tags": [
+        "cad",
+        "blender",
+        "gltf",
+        "step"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 26200
+        }
+      ]
+    },
+    {
+      "id": "xikhar__pixelcore",
+      "full_name": "xikhar/pixelcore",
+      "url": "https://github.com/xikhar/pixelcore",
+      "description": {
+        "uk": "Скіл, з яким агент робить піксель-арт ігри й анімації. Освітлення рахує вбудований WebGL2-рушій без залежностей.",
+        "en": "Skill that lets an agent make pixel-art games and animations. Lighting comes from a built-in zero-dependency WebGL2 engine."
+      },
+      "categories": [
+        "gamedev",
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code"
+      ],
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 3000,
+      "stars_gain_day": null,
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Робочий скіл з рушієм і скриптами перевірки, але в репо лише кілька комітів, тож проєкт ще зовсім свіжий.",
+          "en": "Working skill with an engine and check scripts, but the repo has only a few commits, so it is still very fresh."
+        }
+      },
+      "tags": [
+        "pixel-art",
+        "webgl",
+        "animation",
+        "games"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 3000
+        }
+      ]
+    },
+    {
+      "id": "KeygraphHQ__shannon",
+      "full_name": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "description": {
+        "uk": "AI-пентестер для вебзастосунків і API: читає код, шукає вразливості й підтверджує їх робочим експлойтом. Запуск локально або в CI.",
+        "en": "AI pentester for web apps and APIs: reads the code, finds vulnerabilities and confirms them with a working exploit. Runs locally or in CI."
+      },
+      "categories": [
+        "security"
+      ],
+      "type": "tool",
+      "compat": [],
+      "language": null,
+      "license": "AGPL-3.0",
+      "stars": 54000,
+      "stars_gain_day": 673,
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Зрілий проєкт із запуском через npx, GitHub Actions і GitLab CI. Ліцензія AGPL-3.0. Запускай лише проти своїх застосунків.",
+          "en": "Mature project that runs via npx, GitHub Actions and GitLab CI. AGPL-3.0 license. Only run it against your own apps."
+        }
+      },
+      "tags": [
+        "pentest",
+        "appsec",
+        "owasp",
+        "red-team"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 54000
+        }
+      ]
+    },
+    {
+      "id": "paperclipai__paperclip",
+      "full_name": "paperclipai/paperclip",
+      "url": "https://github.com/paperclipai/paperclip",
+      "description": {
+        "uk": "Застосунок для керування командою AI-агентів як компанією: оргструктура, задачі, бюджети й контроль. Підключає Claude Code, Codex, Cursor та інших.",
+        "en": "App for running a team of AI agents like a company: org chart, tasks, budgets and oversight. Connects Claude Code, Codex, Cursor and more."
+      },
+      "categories": [
+        "agent-frameworks",
+        "coding-agents"
+      ],
+      "type": "app",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "gemini-cli",
+        "any-mcp"
+      ],
+      "language": null,
+      "license": "MIT",
+      "stars": 121900,
+      "stars_gain_day": 391,
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Великий і активний проєкт: тисячі комітів, ліцензія MIT. Багато відкритих issues, бо ним користується багато людей.",
+          "en": "Large, active project: thousands of commits, MIT license. Lots of open issues because many people use it."
+        }
+      },
+      "tags": [
+        "orchestration",
+        "multi-agent",
+        "management"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 121900
+        }
+      ]
+    },
+    {
+      "id": "arjun988__blender-skills",
+      "full_name": "arjun988/blender-skills",
+      "url": "https://github.com/arjun988/blender-skills",
+      "description": {
+        "uk": "94 скіли для роботи агента в Blender: від чорнової форми до експорту в ігровий рушій. Працює через аддон BlenderMCP.",
+        "en": "94 skills for agent work in Blender, from blockout to game-engine export. Runs through the BlenderMCP add-on."
+      },
+      "categories": [
+        "3d",
+        "gamedev",
+        "skills",
+        "mcp"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex"
+      ],
+      "language": null,
+      "license": "MIT",
+      "stars": 7800,
+      "stars_gain_day": 328,
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Великий набір скілів, версія 1.3.0, але в репо небагато комітів. Потрібен встановлений Blender з BlenderMCP.",
+          "en": "Large skill set at version 1.3.0, but the repo has few commits. Needs Blender with BlenderMCP installed."
+        }
+      },
+      "tags": [
+        "blender",
+        "modeling",
+        "game-assets"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 7800
+        }
+      ]
+    },
+    {
+      "id": "MervinPraison__PraisonAI",
+      "full_name": "MervinPraison/PraisonAI",
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "description": {
+        "uk": "Python-фреймворк для команд AI-агентів з пам'яттю, інструментами й обмеженнями. Може працювати повністю офлайн з локальними моделями.",
+        "en": "Python framework for teams of AI agents with memory, tools and guardrails. Can run fully offline with local models."
+      },
+      "categories": [
+        "agent-frameworks",
+        "mcp"
+      ],
+      "type": "framework",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 10500,
+      "stars_gain_day": 271,
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Понад 12 тис. комітів і сотні релізів за рік, ліцензія MIT.",
+          "en": "Over 12k commits and hundreds of releases in a year, MIT license."
+        }
+      },
+      "tags": [
+        "multi-agent",
+        "offline",
+        "ollama",
+        "python"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 10500
+        }
+      ]
+    },
+    {
+      "id": "Jakeschincariol__youtube-agent-skill",
+      "full_name": "Jakeschincariol/youtube-agent-skill",
+      "url": "https://github.com/Jakeschincariol/youtube-agent-skill",
+      "description": {
+        "uk": "11 скілів для Claude для ведення YouTube-каналу: сценарії, назви й обкладинки, аналіз утримання, нарізка Shorts.",
+        "en": "11 Claude skills for running a YouTube channel: scripts, titles and thumbnails, retention analysis, Shorts extraction."
+      },
+      "categories": [
+        "content",
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 10100,
+      "stars_gain_day": 175,
+      "quality": {
+        "level": "suspicious",
+        "note": {
+          "uk": "Лише один коміт при тисячах зірок і форків, що часто буває при накрутці. У README є текст, звернений до AI-агента. Перед встановленням прочитай файли скілів сам.",
+          "en": "Only one commit despite thousands of stars and forks, a common sign of inflated stars. The README has text aimed at AI agents. Read the skill files yourself before installing."
+        }
+      },
+      "tags": [
+        "youtube",
+        "shorts",
+        "scripts"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 10100
+        }
+      ]
+    },
+    {
+      "id": "Marker-Inc-Korea__AutoRAG",
+      "full_name": "Marker-Inc-Korea/AutoRAG",
+      "url": "https://github.com/Marker-Inc-Korea/AutoRAG",
+      "description": {
+        "uk": "Агент-«бібліотекар»: шукає по файлах, пошті й нотатках на комп'ютері, відповідає з посиланнями й наводить лад у файлах. Є CLI, TUI і MCP-сервер.",
+        "en": "Librarian agent: searches files, mail and notes on your computer, answers with citations and tidies up files. Has a CLI, TUI and MCP server."
+      },
+      "categories": [
+        "rag",
+        "mcp"
+      ],
+      "type": "app",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 7000,
+      "stars_gain_day": 148,
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Відомий RAG-проєкт, який переробили на агента. Стара версія на Python лишилась як legacy, нова ще свіжа.",
+          "en": "Well-known RAG project rebuilt as an agent. The old Python version is kept as legacy, the new one is still fresh."
+        }
+      },
+      "tags": [
+        "rag",
+        "files",
+        "search",
+        "librarian"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 7000
+        }
+      ]
+    },
+    {
+      "id": "microsoft__TokenEconomizer",
+      "full_name": "microsoft/TokenEconomizer",
+      "url": "https://github.com/microsoft/TokenEconomizer",
+      "description": {
+        "uk": "Плагін від Microsoft, що знижує витрати токенів кодинг-агентів: запам'ятовує факти про репо, прибирає зайві інструменти й ловить зациклення.",
+        "en": "Microsoft plugin that cuts coding agents' token costs: remembers repo facts, prunes unused tools and catches failure loops."
+      },
+      "categories": [
+        "coding-agents",
+        "tokens"
+      ],
+      "type": "plugin",
+      "compat": [
+        "claude-code",
+        "codex",
+        "copilot",
+        "cursor"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 9200,
+      "stars_gain_day": 82,
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Близько 500 комітів, ліцензія MIT. Основні агенти підтримані, а Cursor і низка інших поки експериментально.",
+          "en": "About 500 commits, MIT license. Main agents are supported, Cursor and several others only experimentally."
+        }
+      },
+      "tags": [
+        "cost",
+        "tokens",
+        "micro-skills"
+      ],
+      "added_at": "2026-12-15",
+      "pushed_at": null,
+      "archived": false,
+      "stars_history": [
+        {
+          "date": "2026-12-15",
+          "stars": 9200
+        }
+      ]
+    }
+  ]
+}
