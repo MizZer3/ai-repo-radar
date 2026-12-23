@@ -34,6 +34,22 @@ export async function saveFavorites(set) {
   } catch { /* storage full or blocked */ }
 }
 
+const LS_THEME = 'repo-catalog:theme';
+const LS_IMAGES = 'repo-catalog:images';
+
+export function loadTheme() {
+  try { return localStorage.getItem(LS_THEME); } catch { return null; }
+}
+export function saveTheme(v) {
+  try { localStorage.setItem(LS_THEME, v); } catch { /* ignore */ }
+}
+export function loadShowImages() {
+  try { return localStorage.getItem(LS_IMAGES) !== '0'; } catch { return true; }
+}
+export function saveShowImages(v) {
+  try { localStorage.setItem(LS_IMAGES, v ? '1' : '0'); } catch { /* ignore */ }
+}
+
 export function loadLang() {
   try { return localStorage.getItem(LS_LANG); } catch { return null; }
 }

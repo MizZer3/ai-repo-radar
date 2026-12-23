@@ -11,18 +11,26 @@ export function initTelegram() {
   document.documentElement.classList.add('in-tg');
   tg.ready();
   tg.expand();
-  applyTheme();
-  tg.onEvent('themeChanged', applyTheme);
 }
 
-function applyTheme() {
-  document.documentElement.dataset.scheme = tg.colorScheme || 'light';
+// Колір системної шапки й фону Telegram: свій для примусової теми, або тема Telegram для «авто».
+export function paintTelegramChrome(colors) {
+  if (!isTelegram) return;
   try {
     if (tg.isVersionAtLeast('6.1')) {
-      tg.setHeaderColor('bg_color');
-      tg.setBackgroundColor('bg_color');
+      tg.setHeaderColor(colors?.header || 'bg_color');
+      tg.setBackgroundColor(colors?.background || 'bg_color');
     }
+    if (tg.isVersionAtLeast('7.10') && tg.setBottomBarColor) tg.setBottomBarColor(colors?.background || 'bottom_bar_bg_color');
   } catch { /* старі клієнти */ }
+}
+
+export function telegramScheme() {
+  return isTelegram ? tg.colorScheme || null : null;
+}
+
+export function onTelegramThemeChanged(fn) {
+  if (isTelegram) tg.onEvent('themeChanged', fn);
 }
 
 export function tgLanguageCode() {

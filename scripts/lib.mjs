@@ -24,3 +24,20 @@ export async function gh(pathname) {
   }
   return res.json();
 }
+
+// GraphQL потрібен лише для власної обкладинки репо (social preview). Без токена пропускаємо.
+export async function ghGraphql(query, variables) {
+  if (!process.env.GITHUB_TOKEN) return null;
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'repo-catalog-miniapp',
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  return json.data ?? null;
+}

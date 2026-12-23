@@ -3,9 +3,12 @@ import { CONFIG, miniAppLink } from './config.js';
 import { t, detectLang, formatNumber, formatDate, LANGS } from './i18n.js';
 import {
   isTelegram, initTelegram, tgLanguageCode, startParam, openLink, openTelegramLink,
-  haptic, showBack, hideBack,
+  haptic, showBack, hideBack, paintTelegramChrome, telegramScheme, onTelegramThemeChanged,
 } from './telegram.js';
-import { loadFavorites, saveFavorites, loadLang, saveLang } from './storage.js';
+import {
+  loadFavorites, saveFavorites, loadLang, saveLang,
+  loadTheme, saveTheme, loadShowImages, saveShowImages,
+} from './storage.js';
 import { buildIndex, searchIds } from './search.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -31,6 +34,15 @@ const state = {
   filtersOpen: false,
   shown: CONFIG.pageSize,
   openId: null,
+  theme: 'dark', // dark | light | auto
+  showImages: true,
+};
+
+const THEMES = ['dark', 'light', 'auto'];
+// Кольори системної шапки Telegram для примусових тем (збігаються з style.css).
+const CHROME = {
+  dark: { header: '#141b23', background: '#0d1218' },
+  light: { header: '#ffffff', background: '#f1f2f6' },
 };
 
 let data = { repos: [], updated_at: null };
@@ -75,6 +87,48 @@ function dailyGrowth(r) {
 
 function label(group, key) {
   return taxonomy[group]?.[key]?.[state.lang] || key;
+}
+
+// ---------- тема ----------
+
+function effectiveScheme() {
+  if (state.theme !== 'auto') return state.theme;
+  return telegramScheme()
+    || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+
+function applyTheme() {
+  const root = document.documentElement;
+  root.dataset.mode = state.theme;
+  root.dataset.theme = effectiveScheme();
+  paintTelegramChrome(state.theme === 'auto' ? null : CHROME[state.theme]);
+}
+
+function renderThemeToggle() {
+  const b = $('#themeToggle');
+  const icon = { dark: '☾', light: '☀', auto: '◐' }[state.theme];
+  const next = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
+  b.textContent = icon;
+  b.title = `${t(state.lang, 'theme_' + state.theme)} → ${t(state.lang, 'theme_' + next)}`;
+  b.setAttribute('aria-label', t(state.lang, 'theme_' + state.theme));
+}
+
+// ---------- картинки ----------
+
+// Власна обкладинка репо (з щоденного оновлення) або картка соцмереж, яку GitHub генерує сам.
+function repoImage(r) {
+  if (r.image) return r.image;
+  const key = (data.updated_at || '1').replace(/[^0-9]/g, '') || '1';
+  return `https://opengraph.githubassets.com/${key}/${r.full_name}`;
+}
+
+function avatar(owner, size = 40) {
+  return `https://github.com/${encodeURIComponent(owner)}.png?size=${size * 2}`;
+}
+
+function thumb(r, cls = 'thumb') {
+  if (!state.showImages) return '';
+  return `<div class="${cls}"><img src="${esc(repoImage(r))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>`;
 }
 
 // ---------- фільтрація ----------
@@ -209,6 +263,7 @@ function renderFiltersPanel() {
       .map((p) => `<button type="button" class="chip${state.period === p ? ' on' : ''}" data-period="${p}" aria-pressed="${state.period === p}">${esc(t(state.lang, 'period_' + p))}</button>`).join('')),
     `<section class="f-group f-row">
        <label class="switch"><input type="checkbox" id="hideSusp" ${state.hideSuspicious ? 'checked' : ''}/> <span>${esc(t(state.lang, 'hideSuspicious'))}</span></label>
+       <label class="switch"><input type="checkbox" id="showImages" ${state.showImages ? 'checked' : ''}/> <span>${esc(t(state.lang, 'showImages'))}</span></label>
        <button type="button" class="link-btn" id="resetBtn">${esc(t(state.lang, 'reset'))}</button>
      </section>`,
   ].join('');
@@ -231,8 +286,9 @@ function card(r) {
   const [owner, name] = r.full_name.split('/');
   const desc = r.description?.[state.lang] || r.description?.en || '';
   return `<article class="card${r.quality?.level === 'suspicious' ? ' warn' : ''}" data-id="${esc(r.id)}" tabindex="0">
+    ${thumb(r)}
     <div class="card-head">
-      <div class="card-title"><span class="owner">${esc(owner)}/</span><span class="name">${esc(name)}</span></div>
+      <div class="card-title">${state.showImages ? `<img class="ava" src="${esc(avatar(owner))}" alt="" loading="lazy" decoding="async" />` : ''}<span><span class="owner">${esc(owner)}/</span><span class="name">${esc(name)}</span></span></div>
       <button type="button" class="fav-btn${fav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${esc(t(state.lang, fav ? 'removeFav' : 'addFav'))}">${fav ? '★' : '☆'}</button>
     </div>
     <p class="desc">${esc(desc)}</p>
@@ -271,6 +327,7 @@ function renderFooter() {
 
 function renderAll() {
   renderStatic();
+  renderThemeToggle();
   renderFavToggle();
   renderCategoryChips();
   renderFiltersPanel();
@@ -305,7 +362,8 @@ function renderDetail(id) {
         <button type="button" class="icon-btn" id="closeDetail" aria-label="${esc(t(L, 'back'))}">←</button>
         <button type="button" class="fav-btn big${fav ? ' on' : ''}" data-fav="${esc(r.id)}" aria-pressed="${fav}" aria-label="${esc(t(L, fav ? 'removeFav' : 'addFav'))}">${fav ? '★' : '☆'}</button>
       </div>
-      <h2><span class="owner">${esc(r.full_name.split('/')[0])}/</span>${esc(r.full_name.split('/')[1])}</h2>
+      ${thumb(r, 'thumb big')}
+      <h2>${state.showImages ? `<img class="ava" src="${esc(avatar(r.full_name.split('/')[0], 56))}" alt="" />` : ''}<span><span class="owner">${esc(r.full_name.split('/')[0])}/</span>${esc(r.full_name.split('/')[1])}</span></h2>
       <div class="meta">${qualityBadge(r)}<span class="tag">${esc(label('types', r.type))}</span>${r.archived ? `<span class="q q-bad">${esc(t(L, 'archived'))}</span>` : ''}</div>
       <p class="lead">${esc(r.description?.[L] || r.description?.en || '')}</p>
       ${r.quality?.note ? `<div class="note q-box-${esc(taxonomy.quality[r.quality.level]?.tone || 'mid')}"><b>${esc(t(L, 'whyScore'))}</b><p>${esc(r.quality.note[L] || r.quality.note.en || '')}</p><small>${esc(t(L, 'scoreDisclaimer'))}</small></div>` : ''}
@@ -444,6 +502,26 @@ function bindEvents() {
     syncUrl();
   });
 
+  $('#themeToggle').addEventListener('click', () => {
+    state.theme = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
+    saveTheme(state.theme);
+    haptic();
+    applyTheme();
+    renderThemeToggle();
+  });
+  onTelegramThemeChanged(() => { if (state.theme === 'auto') applyTheme(); });
+  window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => {
+    if (state.theme === 'auto') applyTheme();
+  });
+
+  // Картинка не завантажилась — ховаємо її, щоб не було порожньої рамки.
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    if (img.parentElement?.classList.contains('thumb')) img.parentElement.remove();
+    else if (img.classList.contains('ava')) img.remove();
+  }, true);
+
   $('#favToggle').addEventListener('click', () => {
     state.onlyFav = !state.onlyFav;
     haptic();
@@ -505,6 +583,12 @@ function bindEvents() {
 
   document.addEventListener('change', (e) => {
     if (e.target.id === 'hideSusp') { state.hideSuspicious = e.target.checked; refresh(); }
+    if (e.target.id === 'showImages') {
+      state.showImages = e.target.checked;
+      saveShowImages(state.showImages);
+      renderList();
+      if (state.openId) renderDetail(state.openId);
+    }
   });
 
   document.addEventListener('keydown', (e) => {
@@ -534,6 +618,11 @@ function resetFilters(render = true) {
 
 async function start() {
   initTelegram();
+  const savedTheme = loadTheme();
+  state.theme = THEMES.includes(savedTheme) ? savedTheme : 'dark';
+  state.showImages = loadShowImages();
+  applyTheme();
+  renderThemeToggle();
   const saved = loadLang();
   state.lang = new URLSearchParams(location.search).get('lang') && LANGS.includes(new URLSearchParams(location.search).get('lang'))
     ? new URLSearchParams(location.search).get('lang')

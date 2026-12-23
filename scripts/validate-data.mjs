@@ -28,6 +28,7 @@ for (const [i, r] of (data.repos || []).entries()) {
   need(r.stars == null || Number.isInteger(r.stars), 'stars must be an integer');
   need(isDate(r.added_at), 'added_at must be YYYY-MM-DD');
   need(r.pushed_at == null || isDate(r.pushed_at), 'pushed_at must be a date or null');
+  need(r.image == null || (typeof r.image === 'string' && r.image.startsWith('https://')), 'image must be an https URL or null');
 }
 
 if (errors.length) {

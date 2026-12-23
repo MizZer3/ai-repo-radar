@@ -1,6 +1,8 @@
 // Щодня оновлює зірки, мову, ліцензію й дату останнього коміту з api.github.com.
 // У GitHub Actions токен береться з GITHUB_TOKEN автоматично; у браузер він не потрапляє.
-import { readJson, writeJson, REPOS_PATH, gh, today } from './lib.mjs';
+import { readJson, writeJson, REPOS_PATH, gh, ghGraphql, today } from './lib.mjs';
+
+const OG_QUERY = 'query($o:String!,$n:String!){repository(owner:$o,name:$n){openGraphImageUrl usesCustomOpenGraphImage}}';
 
 const data = await readJson(REPOS_PATH);
 const day = today();
@@ -22,6 +24,13 @@ for (const r of data.repos) {
     r.pushed_at = info.pushed_at ?? r.pushed_at ?? null;
     r.archived = Boolean(info.archived);
     r.open_issues = info.open_issues_count;
+
+    // Власна обкладинка, якщо автор її завантажив; інакше застосунок покаже картку, яку генерує GitHub.
+    try {
+      const [o, n] = r.full_name.split('/');
+      const g = await ghGraphql(OG_QUERY, { o, n });
+      if (g?.repository) r.image = g.repository.usesCustomOpenGraphImage ? g.repository.openGraphImageUrl : null;
+    } catch { /* залишаємо як було */ }
 
     const hist = (r.stars_history || []).filter((p) => p.date !== day);
     hist.push({ date: day, stars: r.stars });

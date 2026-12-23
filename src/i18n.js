@@ -49,6 +49,10 @@ const STRINGS = {
     back: 'Назад',
     loadError: 'Не вдалося завантажити каталог. Перевір інтернет і спробуй ще раз.',
     retry: 'Спробувати ще',
+    theme_dark: 'Темна тема',
+    theme_light: 'Світла тема',
+    theme_auto: 'Тема як у Telegram',
+    showImages: 'Показувати картинки',
     scoreDisclaimer: 'Оцінка зроблена за сторінкою репо: коміти, релізи, issues, ліцензія, README. Це не аудит коду.',
   },
   en: {
@@ -101,6 +105,10 @@ const STRINGS = {
     back: 'Back',
     loadError: "Couldn't load the catalog. Check your connection and try again.",
     retry: 'Try again',
+    theme_dark: 'Dark theme',
+    theme_light: 'Light theme',
+    theme_auto: 'Theme from Telegram',
+    showImages: 'Show images',
     scoreDisclaimer: 'Rated from the repo page: commits, releases, issues, license, README. This is not a code audit.',
   },
 };
