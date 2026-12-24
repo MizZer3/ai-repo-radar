@@ -674,6 +674,2456 @@
       "forks": 708,
       "open_issues": 48,
       "image": null
+    },
+    {
+      "id": "NVIDIA__NOCA",
+      "full_name": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "description": {
+        "uk": "Агент від NVIDIA для керування комп'ютером: виконує завдання на робочому столі, у браузері й терміналі на окремій машині.",
+        "en": "NVIDIA agent for computer use: carries out desktop, browser and terminal tasks on a separate machine."
+      },
+      "categories": [
+        "computer-use"
+      ],
+      "type": "agent",
+      "compat": [
+        "codex",
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 12040,
+      "forks": 1005,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 12040
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Експериментальний набір NVIDIA: 93 коміти, CI і живі тести, але релізів ще немає.",
+          "en": "Experimental NVIDIA toolkit: 93 commits, CI and live tests, but no releases yet."
+        }
+      },
+      "tags": [
+        "desktop",
+        "browser",
+        "sandbox"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-23T04:48:08Z",
+      "archived": false,
+      "open_issues": 102,
+      "image": null
+    },
+    {
+      "id": "kalil0321__reverse-api-engineer",
+      "full_name": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "description": {
+        "uk": "Записує мережевий трафік сайту і генерує з нього типізований API-клієнт на 10 мовах. Має скіл для кодинг-агентів.",
+        "en": "Records a site's network traffic and generates a typed API client in 10 languages. Ships a skill for coding agents."
+      },
+      "categories": [
+        "skills",
+        "coding-agents"
+      ],
+      "type": "tool",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 9677,
+      "forks": 912,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 9677
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Понад 600 комітів, пакет на PyPI, тести й CI. Деякі необов'язкові кроки ставлять сторонні інструменти.",
+          "en": "Over 600 commits, a PyPI package, tests and CI. Some optional steps install third-party tools."
+        }
+      },
+      "tags": [
+        "api",
+        "har",
+        "scraping"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:14:12Z",
+      "archived": false,
+      "open_issues": 7,
+      "image": null
+    },
+    {
+      "id": "Leonxlnx__cinetic",
+      "full_name": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "description": {
+        "uk": "Скіл, з яким кодинг-агент знімає короткі промо-ролики й моушн-дизайн прямо з коду на Remotion або HyperFrames.",
+        "en": "Skill that lets a coding agent make short launch films and motion design from code with Remotion or HyperFrames."
+      },
+      "categories": [
+        "video",
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 12208,
+      "forks": 763,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 12208
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Версія 1.0, CI, регресійні тести і плагін для Claude Code. Ліцензія MIT.",
+          "en": "Version 1.0, CI, regression tests and a Claude Code plugin. MIT license."
+        }
+      },
+      "tags": [
+        "remotion",
+        "motion-design",
+        "launch-video"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-19T21:40:49Z",
+      "archived": false,
+      "open_issues": 61,
+      "image": null
+    },
+    {
+      "id": "lymvista__DeskDive",
+      "full_name": "lymvista/DeskDive",
+      "url": "https://github.com/lymvista/DeskDive",
+      "description": {
+        "uk": "Керування комп'ютером для агентів на Rust: бачить екран, рухає мишею й клавіатурою на Linux, macOS і Windows. Є MCP-сервер.",
+        "en": "Rust desktop control for agents: watches the screen and drives mouse and keyboard on Linux, macOS and Windows. Has an MCP server."
+      },
+      "categories": [
+        "computer-use",
+        "mcp"
+      ],
+      "type": "tool",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "stars": 6075,
+      "forks": 684,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 6075
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "92 коміти, релізи й тести. Ставиться скриптом через curl | sh з GitHub, тож спершу глянь, що він робить.",
+          "en": "92 commits, releases and tests. Installs via a curl | sh script from GitHub, so read it first."
+        }
+      },
+      "tags": [
+        "desktop",
+        "rust",
+        "automation"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T09:08:51Z",
+      "archived": false,
+      "open_issues": 56,
+      "image": null
+    },
+    {
+      "id": "PycKamil__skyfall",
+      "full_name": "PycKamil/skyfall",
+      "url": "https://github.com/PycKamil/skyfall",
+      "description": {
+        "uk": "Локальний агент для macOS на моделі Gemma: читає екран і пропонує дії без хмари. За замовчуванням лише показує, що зробив би.",
+        "en": "Local macOS agent on a Gemma model: reads the screen and suggests actions with no cloud. By default it only previews what it would do."
+      },
+      "categories": [
+        "computer-use",
+        "local-llm"
+      ],
+      "type": "app",
+      "compat": [],
+      "language": "Swift",
+      "license": "MIT",
+      "stars": 2546,
+      "forks": 157,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 2546
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "122 коміти й тести, але це ще альфа. При встановленні завантажує модель на 3,2 ГБ.",
+          "en": "122 commits and tests, but still alpha. Setup downloads a 3.2 GB model."
+        }
+      },
+      "tags": [
+        "macos",
+        "gemma",
+        "offline"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T15:27:24Z",
+      "archived": false,
+      "open_issues": 45,
+      "image": null
+    },
+    {
+      "id": "TiElixir__blender-anything",
+      "full_name": "TiElixir/blender-anything",
+      "url": "https://github.com/TiElixir/blender-anything",
+      "description": {
+        "uk": "Скіл для Claude Code: з відео з телефона відтворює місце в Blender у реальному масштабі й позначає, що виміряно, а що вгадано.",
+        "en": "Claude Code skill that rebuilds a place from a phone video in Blender at real scale, marking what is measured and what is guessed."
+      },
+      "categories": [
+        "3d",
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 2161,
+      "forks": 169,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 2161
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Тести й CI є, але лише кілька комітів і жодного релізу.",
+          "en": "Has tests and CI, but only a few commits and no release."
+        }
+      },
+      "tags": [
+        "blender",
+        "photogrammetry",
+        "scan"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T08:01:12Z",
+      "archived": false,
+      "open_issues": 2,
+      "image": null
+    },
+    {
+      "id": "Bndrwe__bob",
+      "full_name": "Bndrwe/bob",
+      "url": "https://github.com/Bndrwe/bob",
+      "description": {
+        "uk": "Рушій 3D-моделювання й рендеру для агентів в одному файлі: будує деталі зі скриптів і експортує GLB, STL або OBJ.",
+        "en": "Single-file 3D modeling and rendering engine for agents: builds parts from scripts and exports GLB, STL or OBJ."
+      },
+      "categories": [
+        "3d",
+        "skills"
+      ],
+      "type": "engine",
+      "compat": [],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 3790,
+      "forks": 338,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 3790
+        }
+      ],
+      "quality": {
+        "level": "demo",
+        "note": {
+          "uk": "Збирається лише з вихідного коду окремими інструментами, релізів немає.",
+          "en": "Builds only from source with separate tooling, no releases."
+        }
+      },
+      "tags": [
+        "cad",
+        "render",
+        "stl"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T16:53:00Z",
+      "archived": false,
+      "open_issues": 40,
+      "image": null
+    },
+    {
+      "id": "hindsightai__hindsight",
+      "full_name": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "description": {
+        "uk": "Пам'ять для AI-агентів, яка вчиться: запам'ятовує, пригадує й робить висновки з досвіду в окремих банках пам'яті.",
+        "en": "Memory for AI agents that learns: stores, recalls and reflects on experience in separate memory banks."
+      },
+      "categories": [
+        "memory",
+        "mcp"
+      ],
+      "type": "framework",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "copilot",
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 76223,
+      "forks": 9296,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 76223
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Понад 4 тис. комітів, пакети на PyPI і npm, Docker, тести. Ліцензія MIT.",
+          "en": "Over 4k commits, PyPI and npm packages, Docker, tests. MIT license."
+        }
+      },
+      "tags": [
+        "memory",
+        "recall",
+        "agents"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:09:17Z",
+      "archived": false,
+      "open_issues": 252,
+      "image": null
+    },
+    {
+      "id": "EL4CTEO__rust-blender-mcp",
+      "full_name": "EL4CTEO/rust-blender-mcp",
+      "url": "https://github.com/EL4CTEO/rust-blender-mcp",
+      "description": {
+        "uk": "MCP-сервер для Blender на Rust: 21 інструмент для моделювання, матеріалів, анімації й рендеру, з пакетним виконанням.",
+        "en": "Rust MCP server for Blender: 21 tools for modeling, materials, animation and rendering, with batched calls."
+      },
+      "categories": [
+        "3d",
+        "mcp"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "any-mcp"
+      ],
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "stars": 1731,
+      "forks": 131,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 1731
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Понад 100 комітів, CI, тести, пакети в npm і cargo. Міст до Blender перевіряється за контрольною сумою.",
+          "en": "Over 100 commits, CI, tests, npm and cargo packages. The Blender bridge is checksum-verified."
+        }
+      },
+      "tags": [
+        "blender",
+        "rust"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-23T00:39:37Z",
+      "archived": false,
+      "open_issues": 1,
+      "image": null
+    },
+    {
+      "id": "future-agi__omega",
+      "full_name": "future-agi/omega",
+      "url": "https://github.com/future-agi/omega",
+      "description": {
+        "uk": "Фреймворк на TypeScript для довготривалих агентів і команд агентів, які вчаться з власної роботи.",
+        "en": "TypeScript framework for long-running agents and agent teams that learn from their own work."
+      },
+      "categories": [
+        "agent-frameworks",
+        "mcp"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 4419,
+      "forks": 113,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 4419
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "219 комітів, CI і пакет у npm, але проєкт молодий, а бенчмарки лише від авторів.",
+          "en": "219 commits, CI and an npm package, but the project is young and benchmarks come only from the authors."
+        }
+      },
+      "tags": [
+        "long-running",
+        "multi-agent"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:57:46Z",
+      "archived": false,
+      "open_issues": 73,
+      "image": null
+    },
+    {
+      "id": "HKUDS__Game-Anything",
+      "full_name": "HKUDS/Game-Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "description": {
+        "uk": "Перетворює будь-яку тему на браузерну гру, правила якої вчать цю тему. Ще дає ігрові середовища для навчання агентів.",
+        "en": "Turns any topic into a browser game whose rules teach it. Also offers game environments for training agents."
+      },
+      "categories": [
+        "gamedev",
+        "skills"
+      ],
+      "type": "tool",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity",
+        "copilot"
+      ],
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 9277,
+      "forks": 905,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 9277
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Близько 240 комітів, CI і пакет у npm, але версія ще 0.1.",
+          "en": "About 240 commits, CI and an npm package, but still version 0.1."
+        }
+      },
+      "tags": [
+        "education",
+        "browser-games"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:48:17Z",
+      "archived": false,
+      "open_issues": 13,
+      "image": null
+    },
+    {
+      "id": "anomalyco__baku",
+      "full_name": "anomalyco/baku",
+      "url": "https://github.com/anomalyco/baku",
+      "description": {
+        "uk": "Blender без інтерфейсу для агентів: фоновий процес, CLI і MCP, а сцени пишуться на JavaScript замість Python.",
+        "en": "Headless Blender for agents: a background daemon, CLI and MCP, with scenes written in JavaScript instead of Python."
+      },
+      "categories": [
+        "3d",
+        "mcp"
+      ],
+      "type": "tool",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Rust",
+      "license": null,
+      "stars": 1508,
+      "forks": 81,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 1508
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Майже 700 комітів, але ліцензія явно не вказана, а ставиться через curl | sh з сайту розробника.",
+          "en": "Almost 700 commits, but the license isn't stated and it installs via curl | sh from the developer's site."
+        }
+      },
+      "tags": [
+        "blender",
+        "headless"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:41:24Z",
+      "archived": false,
+      "open_issues": 34,
+      "image": null
+    },
+    {
+      "id": "HyunSeob__droidpod",
+      "full_name": "HyunSeob/droidpod",
+      "url": "https://github.com/HyunSeob/droidpod",
+      "description": {
+        "uk": "Перетворює старий Android-телефон на MCP-сервер, щоб агент відкривав застосунки, читав екран і відповідав на сповіщення.",
+        "en": "Turns a spare Android phone into an MCP server so an agent can open apps, read the screen and answer notifications."
+      },
+      "categories": [
+        "computer-use",
+        "mcp"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Java",
+      "license": "MIT",
+      "stars": 947,
+      "forks": 142,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 947
+        }
+      ],
+      "quality": {
+        "level": "demo",
+        "note": {
+          "uk": "Рання версія: потребує широких прав на телефоні (спецможливості, сповіщення) і акаунта Tailscale.",
+          "en": "Early version: needs broad phone permissions (accessibility, notifications) and a Tailscale account."
+        }
+      },
+      "tags": [
+        "android",
+        "phone"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T06:50:21Z",
+      "archived": false,
+      "open_issues": 7,
+      "image": null
+    },
+    {
+      "id": "modelcontextprotocol__servers",
+      "full_name": "modelcontextprotocol/servers",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "description": {
+        "uk": "Офіційні приклади MCP-серверів від авторів протоколу: файли, git, пам'ять, пошук та інші.",
+        "en": "Official reference MCP servers from the protocol authors: files, git, memory, fetch and more."
+      },
+      "categories": [
+        "mcp"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": null,
+      "stars": 93148,
+      "forks": 12087,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 93148
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Еталонні сервери від команди MCP, активно підтримуються. Це приклади, а не готовий продукт.",
+          "en": "Reference servers from the MCP team, actively maintained. They are examples, not a finished product."
+        }
+      },
+      "tags": [
+        "reference",
+        "filesystem",
+        "git"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-21T03:41:25Z",
+      "archived": false,
+      "open_issues": 14,
+      "image": null
+    },
+    {
+      "id": "github__github-mcp-server",
+      "full_name": "github/github-mcp-server",
+      "url": "https://github.com/github/github-mcp-server",
+      "description": {
+        "uk": "Офіційний MCP-сервер GitHub: агент читає й змінює issues, PR, код і Actions у твоїх репо.",
+        "en": "GitHub's official MCP server: lets an agent read and change issues, PRs, code and Actions in your repos."
+      },
+      "categories": [
+        "mcp",
+        "coding-agents"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "copilot",
+        "any-mcp"
+      ],
+      "language": "Go",
+      "license": "MIT",
+      "stars": 35515,
+      "forks": 5623,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 35515
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від GitHub, активна розробка, ліцензія MIT.",
+          "en": "By GitHub, active development, MIT license."
+        }
+      },
+      "tags": [
+        "github",
+        "issues",
+        "pull-requests"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T16:24:22Z",
+      "archived": false,
+      "open_issues": 552,
+      "image": null
+    },
+    {
+      "id": "microsoft__playwright-mcp",
+      "full_name": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "description": {
+        "uk": "MCP-сервер від Microsoft, що дає агенту керувати браузером через Playwright за деревом доступності сторінки.",
+        "en": "Microsoft MCP server that lets an agent drive a browser through Playwright using the page's accessibility tree."
+      },
+      "categories": [
+        "mcp",
+        "computer-use"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "copilot",
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 41421,
+      "forks": 3663,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 41421
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від Microsoft, активна розробка, Apache-2.0.",
+          "en": "By Microsoft, active development, Apache-2.0."
+        }
+      },
+      "tags": [
+        "browser",
+        "playwright",
+        "testing"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-23T16:55:22Z",
+      "archived": false,
+      "open_issues": 0,
+      "image": null
+    },
+    {
+      "id": "ChromeDevTools__chrome-devtools-mcp",
+      "full_name": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": {
+        "uk": "MCP-сервер від команди Chrome DevTools: агент бачить консоль, мережу й продуктивність сторінки та налагоджує її.",
+        "en": "MCP server from the Chrome DevTools team: the agent sees the console, network and performance of a page and debugs it."
+      },
+      "categories": [
+        "mcp",
+        "coding-agents"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity",
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": "BSD-3-Clause",
+      "stars": 64548,
+      "forks": 4580,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 64548
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від команди Chrome, оновлюється щодня, BSD-3.",
+          "en": "By the Chrome team, updated daily, BSD-3."
+        }
+      },
+      "tags": [
+        "chrome",
+        "debugging",
+        "web"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T10:13:33Z",
+      "archived": false,
+      "open_issues": 0,
+      "image": null
+    },
+    {
+      "id": "upstash__context7",
+      "full_name": "upstash/context7",
+      "url": "https://github.com/upstash/context7",
+      "description": {
+        "uk": "Підтягує агенту свіжу документацію бібліотек потрібної версії, щоб він не вигадував застарілі API.",
+        "en": "Feeds the agent up-to-date docs for the exact library version, so it stops inventing outdated APIs."
+      },
+      "categories": [
+        "mcp",
+        "coding-agents"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 66911,
+      "forks": 3426,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 66911
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Популярний і активний, ліцензія MIT. Документація береться з хмарного сервісу Upstash.",
+          "en": "Popular and active, MIT license. Docs come from Upstash's cloud service."
+        }
+      },
+      "tags": [
+        "docs",
+        "context"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T16:02:38Z",
+      "archived": false,
+      "open_issues": 100,
+      "image": null
+    },
+    {
+      "id": "oraios__serena",
+      "full_name": "oraios/serena",
+      "url": "https://github.com/oraios/serena",
+      "description": {
+        "uk": "MCP-набір для кодингу: семантичний пошук і редагування коду на рівні символів, як у IDE.",
+        "en": "MCP toolkit for coding: semantic code search and symbol-level editing, like an IDE."
+      },
+      "categories": [
+        "mcp",
+        "coding-agents",
+        "tokens"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": null,
+      "stars": 32501,
+      "forks": 2244,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 32501
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Активна розробка, багато мов через language servers. Ліцензія в описі не визначена GitHub, перевір файл LICENSE.",
+          "en": "Active development, many languages via language servers. GitHub doesn't detect the license, check the LICENSE file."
+        }
+      },
+      "tags": [
+        "lsp",
+        "refactoring"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-23T10:13:25Z",
+      "archived": false,
+      "open_issues": 181,
+      "image": null
+    },
+    {
+      "id": "ahujasid__mcp-for-blender",
+      "full_name": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "description": {
+        "uk": "Спільнотний плагін, що дає будь-якій мовній моделі керувати Blender: створювати й змінювати 3D-сцени.",
+        "en": "Community plugin that lets any LLM control Blender: create and edit 3D scenes."
+      },
+      "categories": [
+        "3d",
+        "mcp"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "GPL-3.0",
+      "stars": 41146,
+      "forks": 3895,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 41146
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Один із найпопулярніших MCP для 3D, активний, GPL-3.0. Може виконувати довільний Python у Blender.",
+          "en": "One of the most popular 3D MCPs, active, GPL-3.0. It can run arbitrary Python inside Blender."
+        }
+      },
+      "tags": [
+        "blender",
+        "scene"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-21T11:01:24Z",
+      "archived": false,
+      "open_issues": 86,
+      "image": null
+    },
+    {
+      "id": "CoplayDev__unity-mcp",
+      "full_name": "CoplayDev/unity-mcp",
+      "url": "https://github.com/CoplayDev/unity-mcp",
+      "description": {
+        "uk": "Міст між AI-асистентами й редактором Unity: агент керує сценами, ассетами й скриптами.",
+        "en": "Bridge between AI assistants and the Unity Editor: the agent manages scenes, assets and scripts."
+      },
+      "categories": [
+        "gamedev",
+        "mcp",
+        "3d"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "any-mcp"
+      ],
+      "language": "C#",
+      "license": "MIT",
+      "stars": 16954,
+      "forks": 1727,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 16954
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Активна розробка, ліцензія MIT.",
+          "en": "Active development, MIT license."
+        }
+      },
+      "tags": [
+        "unity",
+        "game-engine"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T07:07:39Z",
+      "archived": false,
+      "open_issues": 141,
+      "image": null
+    },
+    {
+      "id": "Coding-Solo__godot-mcp",
+      "full_name": "Coding-Solo/godot-mcp",
+      "url": "https://github.com/Coding-Solo/godot-mcp",
+      "description": {
+        "uk": "MCP-сервер для рушія Godot: запускає редактор, проєкти й читає вивід налагодження.",
+        "en": "MCP server for the Godot engine: launches the editor and projects and reads debug output."
+      },
+      "categories": [
+        "gamedev",
+        "mcp"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 7312,
+      "forks": 601,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 7312
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Корисний і популярний, але останні коміти були у квітні 2026.",
+          "en": "Useful and popular, but the last commits were in April 2026."
+        }
+      },
+      "tags": [
+        "godot",
+        "game-engine"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-04-16T23:37:00Z",
+      "archived": false,
+      "open_issues": 76,
+      "image": null
+    },
+    {
+      "id": "mrexodia__ida-pro-mcp",
+      "full_name": "mrexodia/ida-pro-mcp",
+      "url": "https://github.com/mrexodia/ida-pro-mcp",
+      "description": {
+        "uk": "Поєднує IDA Pro з мовними моделями через MCP, щоб агент допомагав з реверс-інжинірингом.",
+        "en": "Connects IDA Pro to language models over MCP so an agent can help with reverse engineering."
+      },
+      "categories": [
+        "reverse-engineering",
+        "security",
+        "mcp"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 13866,
+      "forks": 1714,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 13866
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Активний, ліцензія MIT. Потрібна власна ліцензія IDA Pro.",
+          "en": "Active, MIT license. Needs your own IDA Pro license."
+        }
+      },
+      "tags": [
+        "ida",
+        "disassembler"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-02T01:21:22Z",
+      "archived": false,
+      "open_issues": 62,
+      "image": null
+    },
+    {
+      "id": "LaurieWired__GhidraMCP",
+      "full_name": "LaurieWired/GhidraMCP",
+      "url": "https://github.com/LaurieWired/GhidraMCP",
+      "description": {
+        "uk": "MCP-сервер для Ghidra: агент аналізує й перейменовує функції в бінарниках через безкоштовний декомпілятор.",
+        "en": "MCP server for Ghidra: the agent analyses and renames functions in binaries through the free decompiler."
+      },
+      "categories": [
+        "reverse-engineering",
+        "security",
+        "mcp"
+      ],
+      "type": "mcp-server",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "Java",
+      "license": "Apache-2.0",
+      "stars": 12391,
+      "forks": 1378,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 12391
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Популярний і стабільний, Apache-2.0. Останні оновлення у жовтні 2026.",
+          "en": "Popular and stable, Apache-2.0. Last updates in October 2026."
+        }
+      },
+      "tags": [
+        "ghidra",
+        "decompiler"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-10-10T20:08:37Z",
+      "archived": false,
+      "open_issues": 92,
+      "image": null
+    },
+    {
+      "id": "anthropics__skills",
+      "full_name": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "description": {
+        "uk": "Офіційний набір Agent Skills від Anthropic: документи, таблиці, презентації, дизайн та інші готові скіли.",
+        "en": "Anthropic's official Agent Skills collection: documents, spreadsheets, slides, design and other ready skills."
+      },
+      "categories": [
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code"
+      ],
+      "language": "Python",
+      "license": null,
+      "stars": 211720,
+      "forks": 24690,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 211720
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від Anthropic, оновлюється регулярно. Ліцензія залежить від скіла, частина лише для перегляду.",
+          "en": "By Anthropic, updated regularly. License varies per skill, some are source-available only."
+        }
+      },
+      "tags": [
+        "docx",
+        "pptx",
+        "xlsx"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-22T19:50:01Z",
+      "archived": false,
+      "open_issues": 1673,
+      "image": null
+    },
+    {
+      "id": "obra__superpowers",
+      "full_name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": {
+        "uk": "Набір скілів і методологія розробки для кодинг-агентів: планування, TDD, налагодження й рев'ю.",
+        "en": "Skills framework and development method for coding agents: planning, TDD, debugging and review."
+      },
+      "categories": [
+        "skills",
+        "coding-agents"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "language": "Shell",
+      "license": "MIT",
+      "stars": 343235,
+      "forks": 30384,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 343235
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Дуже популярний і активний, ліцензія MIT.",
+          "en": "Very popular and active, MIT license."
+        }
+      },
+      "tags": [
+        "tdd",
+        "workflow",
+        "planning"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T02:10:43Z",
+      "archived": false,
+      "open_issues": 254,
+      "image": null
+    },
+    {
+      "id": "anthropics__claude-code",
+      "full_name": "anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code",
+      "description": {
+        "uk": "Офіційний репо Claude Code від Anthropic: агент для кодингу в терміналі. Тут issues, плагіни й приклади.",
+        "en": "Anthropic's official Claude Code repo: an agentic coding tool for the terminal. Issues, plugins and examples live here."
+      },
+      "categories": [
+        "coding-agents"
+      ],
+      "type": "agent",
+      "compat": [],
+      "language": "TypeScript",
+      "license": null,
+      "stars": 160323,
+      "forks": 24844,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 160323
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від Anthropic. Сам застосунок не з відкритим кодом, тут переважно issues, плагіни й документація.",
+          "en": "By Anthropic. The app itself isn't open source; this repo is mostly issues, plugins and docs."
+        }
+      },
+      "tags": [
+        "terminal",
+        "cli"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T03:55:01Z",
+      "archived": false,
+      "open_issues": 12838,
+      "image": null
+    },
+    {
+      "id": "openai__codex",
+      "full_name": "openai/codex",
+      "url": "https://github.com/openai/codex",
+      "description": {
+        "uk": "Кодинг-агент OpenAI для термінала на Rust: читає, змінює й запускає код у твоєму проєкті.",
+        "en": "OpenAI's terminal coding agent in Rust: reads, edits and runs code in your project."
+      },
+      "categories": [
+        "coding-agents"
+      ],
+      "type": "agent",
+      "compat": [],
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "stars": 139908,
+      "forks": 22164,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 139908
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від OpenAI, оновлюється щодня, Apache-2.0.",
+          "en": "By OpenAI, updated daily, Apache-2.0."
+        }
+      },
+      "tags": [
+        "terminal",
+        "cli",
+        "rust"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T16:56:13Z",
+      "archived": false,
+      "open_issues": 30834,
+      "image": null
+    },
+    {
+      "id": "anomalyco__opencode",
+      "full_name": "anomalyco/opencode",
+      "url": "https://github.com/anomalyco/opencode",
+      "description": {
+        "uk": "Відкритий кодинг-агент для термінала, що працює з десятками моделей різних провайдерів.",
+        "en": "Open-source terminal coding agent that works with dozens of models from many providers."
+      },
+      "categories": [
+        "coding-agents"
+      ],
+      "type": "agent",
+      "compat": [],
+      "language": "Rust",
+      "license": "MIT",
+      "stars": 235949,
+      "forks": 32592,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 235949
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Дуже популярний і активний, ліцензія MIT.",
+          "en": "Very popular and active, MIT license."
+        }
+      },
+      "tags": [
+        "terminal",
+        "tui",
+        "multi-model"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:29:25Z",
+      "archived": false,
+      "open_issues": 4003,
+      "image": null
+    },
+    {
+      "id": "cline__cline",
+      "full_name": "cline/cline",
+      "url": "https://github.com/cline/cline",
+      "description": {
+        "uk": "Автономний кодинг-агент як розширення для IDE, CLI або SDK, з підтвердженням кожного кроку.",
+        "en": "Autonomous coding agent as an IDE extension, CLI or SDK, with approval for each step."
+      },
+      "categories": [
+        "coding-agents"
+      ],
+      "type": "agent",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 72341,
+      "forks": 8233,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 72341
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Зрілий і активний, Apache-2.0. Підтримує MCP-сервери.",
+          "en": "Mature and active, Apache-2.0. Supports MCP servers."
+        }
+      },
+      "tags": [
+        "vscode",
+        "ide"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-23T21:24:18Z",
+      "archived": false,
+      "open_issues": 1921,
+      "image": null
+    },
+    {
+      "id": "Aider-AI__aider",
+      "full_name": "Aider-AI/aider",
+      "url": "https://github.com/Aider-AI/aider",
+      "description": {
+        "uk": "Парне програмування з AI в терміналі: агент править код і сам робить git-коміти.",
+        "en": "AI pair programming in the terminal: the agent edits code and makes git commits itself."
+      },
+      "categories": [
+        "coding-agents"
+      ],
+      "type": "agent",
+      "compat": [],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 50596,
+      "forks": 5203,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 50596
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Відомий і перевірений часом, Apache-2.0, але останні коміти були в травні 2026.",
+          "en": "Well known and time-tested, Apache-2.0, but the last commits were in May 2026."
+        }
+      },
+      "tags": [
+        "terminal",
+        "git",
+        "pair-programming"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-05-22T14:02:20Z",
+      "archived": false,
+      "open_issues": 2082,
+      "image": null
+    },
+    {
+      "id": "OpenHands__OpenHands",
+      "full_name": "OpenHands/OpenHands",
+      "url": "https://github.com/OpenHands/OpenHands",
+      "description": {
+        "uk": "Платформа AI-розробників: агенти пишуть код, запускають команди й переглядають веб у пісочниці.",
+        "en": "Platform for AI developers: agents write code, run commands and browse the web in a sandbox."
+      },
+      "categories": [
+        "coding-agents",
+        "agent-frameworks"
+      ],
+      "type": "agent",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 96277,
+      "forks": 12963,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 96277
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Велика спільнота, активна розробка, ліцензія MIT.",
+          "en": "Large community, active development, MIT license."
+        }
+      },
+      "tags": [
+        "sandbox",
+        "autonomous"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T13:18:01Z",
+      "archived": false,
+      "open_issues": 1501,
+      "image": null
+    },
+    {
+      "id": "continuedev__continue",
+      "full_name": "continuedev/continue",
+      "url": "https://github.com/continuedev/continue",
+      "description": {
+        "uk": "Відкритий кодинг-агент для VS Code і JetBrains, а також CLI з перевірками в CI.",
+        "en": "Open-source coding agent for VS Code and JetBrains, plus a CLI with CI checks."
+      },
+      "categories": [
+        "coding-agents"
+      ],
+      "type": "agent",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 36728,
+      "forks": 5651,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 36728
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Зрілий і активний, Apache-2.0.",
+          "en": "Mature and active, Apache-2.0."
+        }
+      },
+      "tags": [
+        "vscode",
+        "jetbrains",
+        "ide"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T07:39:23Z",
+      "archived": false,
+      "open_issues": 905,
+      "image": null
+    },
+    {
+      "id": "langchain-ai__langgraph",
+      "full_name": "langchain-ai/langgraph",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "description": {
+        "uk": "Фреймворк для надійних агентів у вигляді графів станів: з пам'яттю, паузами на людину й відновленням.",
+        "en": "Framework for resilient agents as state graphs: with memory, human-in-the-loop pauses and recovery."
+      },
+      "categories": [
+        "agent-frameworks"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 46747,
+      "forks": 8155,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 46747
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від LangChain, зрілий і активний, ліцензія MIT.",
+          "en": "By LangChain, mature and active, MIT license."
+        }
+      },
+      "tags": [
+        "graphs",
+        "stateful"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-22T18:54:43Z",
+      "archived": false,
+      "open_issues": 559,
+      "image": null
+    },
+    {
+      "id": "crewAIInc__crewAI",
+      "full_name": "crewAIInc/crewAI",
+      "url": "https://github.com/crewAIInc/crewAI",
+      "description": {
+        "uk": "Фреймворк для команд агентів з ролями, які разом виконують складні завдання.",
+        "en": "Framework for teams of role-playing agents that work together on complex tasks."
+      },
+      "categories": [
+        "agent-frameworks"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 62222,
+      "forks": 9637,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 62222
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Популярний і активний, ліцензія MIT.",
+          "en": "Popular and active, MIT license."
+        }
+      },
+      "tags": [
+        "multi-agent",
+        "roles"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:51:06Z",
+      "archived": false,
+      "open_issues": 1739,
+      "image": null
+    },
+    {
+      "id": "openai__openai-agents-python",
+      "full_name": "openai/openai-agents-python",
+      "url": "https://github.com/openai/openai-agents-python",
+      "description": {
+        "uk": "Легкий фреймворк OpenAI для багатоагентних сценаріїв: передача задач між агентами, обмеження й трасування.",
+        "en": "OpenAI's lightweight framework for multi-agent workflows: handoffs, guardrails and tracing."
+      },
+      "categories": [
+        "agent-frameworks"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 31533,
+      "forks": 5302,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 31533
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від OpenAI, активна розробка, ліцензія MIT.",
+          "en": "By OpenAI, active development, MIT license."
+        }
+      },
+      "tags": [
+        "handoffs",
+        "tracing"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T13:08:55Z",
+      "archived": false,
+      "open_issues": 12,
+      "image": null
+    },
+    {
+      "id": "pydantic__pydantic-ai",
+      "full_name": "pydantic/pydantic-ai",
+      "url": "https://github.com/pydantic/pydantic-ai",
+      "description": {
+        "uk": "Фреймворк агентів від авторів Pydantic: типізовані агенти на Python з будь-якими моделями.",
+        "en": "Agent framework from the Pydantic team: typed Python agents with any model."
+      },
+      "categories": [
+        "agent-frameworks"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 21911,
+      "forks": 3585,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 21911
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Активна розробка, ліцензія MIT.",
+          "en": "Active development, MIT license."
+        }
+      },
+      "tags": [
+        "python",
+        "typed"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T18:01:32Z",
+      "archived": false,
+      "open_issues": 3121,
+      "image": null
+    },
+    {
+      "id": "agno-agi__agno",
+      "full_name": "agno-agi/agno",
+      "url": "https://github.com/agno-agi/agno",
+      "description": {
+        "uk": "Платформа для створення й запуску агентів з пам'яттю, знаннями й інструментами.",
+        "en": "Platform for building and running agents with memory, knowledge and tools."
+      },
+      "categories": [
+        "agent-frameworks"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 43616,
+      "forks": 6498,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 43616
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Зрілий і активний, Apache-2.0.",
+          "en": "Mature and active, Apache-2.0."
+        }
+      },
+      "tags": [
+        "python",
+        "runtime"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T16:10:03Z",
+      "archived": false,
+      "open_issues": 2172,
+      "image": null
+    },
+    {
+      "id": "huggingface__smolagents",
+      "full_name": "huggingface/smolagents",
+      "url": "https://github.com/huggingface/smolagents",
+      "description": {
+        "uk": "Мінімалістична бібліотека Hugging Face для агентів, які думають кодом замість JSON.",
+        "en": "Hugging Face's minimal library for agents that think in code instead of JSON."
+      },
+      "categories": [
+        "agent-frameworks"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 30963,
+      "forks": 3388,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 30963
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від Hugging Face, активна, Apache-2.0.",
+          "en": "By Hugging Face, active, Apache-2.0."
+        }
+      },
+      "tags": [
+        "code-agents",
+        "python"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T08:59:24Z",
+      "archived": false,
+      "open_issues": 652,
+      "image": null
+    },
+    {
+      "id": "mem0ai__mem0",
+      "full_name": "mem0ai/mem0",
+      "url": "https://github.com/mem0ai/mem0",
+      "description": {
+        "uk": "Шар пам'яті для AI-агентів і застосунків: запам'ятовує факти про користувача між сесіями.",
+        "en": "Memory layer for AI agents and apps: remembers facts about the user across sessions."
+      },
+      "categories": [
+        "memory",
+        "mcp"
+      ],
+      "type": "framework",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 70933,
+      "forks": 8493,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 70933
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Популярний і активний, Apache-2.0. Є хмарна й локальна версії.",
+          "en": "Popular and active, Apache-2.0. Has cloud and self-hosted versions."
+        }
+      },
+      "tags": [
+        "memory",
+        "personalization"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-16T11:30:24Z",
+      "archived": false,
+      "open_issues": 1275,
+      "image": null
+    },
+    {
+      "id": "getzep__graphiti",
+      "full_name": "getzep/graphiti",
+      "url": "https://github.com/getzep/graphiti",
+      "description": {
+        "uk": "Будує графи знань у реальному часі для агентів: факти зі зв'язками й часом, коли вони були правдою.",
+        "en": "Builds real-time knowledge graphs for agents: facts with relations and when they were true."
+      },
+      "categories": [
+        "memory",
+        "rag",
+        "mcp"
+      ],
+      "type": "framework",
+      "compat": [
+        "claude-code",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 33878,
+      "forks": 3516,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 33878
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від Zep, активна розробка, Apache-2.0. Є MCP-сервер.",
+          "en": "By Zep, active development, Apache-2.0. Has an MCP server."
+        }
+      },
+      "tags": [
+        "knowledge-graph",
+        "temporal"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T08:29:42Z",
+      "archived": false,
+      "open_issues": 616,
+      "image": null
+    },
+    {
+      "id": "letta-ai__letta",
+      "full_name": "letta-ai/letta",
+      "url": "https://github.com/letta-ai/letta",
+      "description": {
+        "uk": "Платформа для агентів зі станом і довгою пам'яттю, які вчаться й покращуються з часом.",
+        "en": "Platform for stateful agents with long-term memory that learn and improve over time."
+      },
+      "categories": [
+        "memory",
+        "agent-frameworks"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": null,
+      "license": "Apache-2.0",
+      "stars": 25817,
+      "forks": 2701,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 25817
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Зрілий, Apache-2.0. Останні коміти в жовтні 2026.",
+          "en": "Mature, Apache-2.0. Last commits in October 2026."
+        }
+      },
+      "tags": [
+        "memgpt",
+        "stateful"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-10-18T22:28:04Z",
+      "archived": false,
+      "open_issues": 0,
+      "image": null
+    },
+    {
+      "id": "infiniflow__ragflow",
+      "full_name": "infiniflow/ragflow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "description": {
+        "uk": "RAG-рушій з глибоким розбором документів: таблиці, PDF і сканування перетворює на базу для відповідей агента.",
+        "en": "RAG engine with deep document parsing: turns tables, PDFs and scans into a knowledge base for agent answers."
+      },
+      "categories": [
+        "rag"
+      ],
+      "type": "app",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Go",
+      "license": "Apache-2.0",
+      "stars": 95858,
+      "forks": 11718,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 95858
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Велика спільнота, активна розробка, Apache-2.0.",
+          "en": "Large community, active development, Apache-2.0."
+        }
+      },
+      "tags": [
+        "documents",
+        "pdf",
+        "retrieval"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T15:10:32Z",
+      "archived": false,
+      "open_issues": 1218,
+      "image": null
+    },
+    {
+      "id": "run-llama__llama_index",
+      "full_name": "run-llama/llama_index",
+      "url": "https://github.com/run-llama/llama_index",
+      "description": {
+        "uk": "Платформа для обробки документів і RAG: підключає твої дані до мовних моделей і агентів.",
+        "en": "Document processing and RAG platform: connects your data to language models and agents."
+      },
+      "categories": [
+        "rag",
+        "agent-frameworks"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 53377,
+      "forks": 8913,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 53377
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Зрілий і активний, ліцензія MIT.",
+          "en": "Mature and active, MIT license."
+        }
+      },
+      "tags": [
+        "documents",
+        "retrieval",
+        "python"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-22T22:04:05Z",
+      "archived": false,
+      "open_issues": 1888,
+      "image": null
+    },
+    {
+      "id": "microsoft__graphrag",
+      "full_name": "microsoft/graphrag",
+      "url": "https://github.com/microsoft/graphrag",
+      "description": {
+        "uk": "RAG на графах від Microsoft: витягує з текстів сутності й зв'язки, щоб відповідати на питання про весь корпус.",
+        "en": "Microsoft's graph-based RAG: extracts entities and relations from text to answer questions about a whole corpus."
+      },
+      "categories": [
+        "rag"
+      ],
+      "type": "framework",
+      "compat": [],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 37207,
+      "forks": 3957,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 37207
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Від Microsoft Research, активна, ліцензія MIT. Індексація може коштувати багато токенів.",
+          "en": "By Microsoft Research, active, MIT license. Indexing can use a lot of tokens."
+        }
+      },
+      "tags": [
+        "knowledge-graph",
+        "retrieval"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-21T00:48:42Z",
+      "archived": false,
+      "open_issues": 81,
+      "image": null
+    },
+    {
+      "id": "browser-use__browser-use",
+      "full_name": "browser-use/browser-use",
+      "url": "https://github.com/browser-use/browser-use",
+      "description": {
+        "uk": "Дає AI-агентам керувати браузером: відкривати сайти, клікати, заповнювати форми.",
+        "en": "Lets AI agents control a browser: open sites, click and fill in forms."
+      },
+      "categories": [
+        "computer-use"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 124273,
+      "forks": 13949,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 124273
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Дуже популярний і активний, ліцензія MIT. Обходить захист від ботів, тож використовуй відповідально.",
+          "en": "Very popular and active, MIT license. It works around bot protection, so use it responsibly."
+        }
+      },
+      "tags": [
+        "browser",
+        "automation"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-21T11:25:57Z",
+      "archived": false,
+      "open_issues": 625,
+      "image": null
+    },
+    {
+      "id": "trycua__cua",
+      "full_name": "trycua/cua",
+      "url": "https://github.com/trycua/cua",
+      "description": {
+        "uk": "Інфраструктура для агентів, що керують комп'ютером: пісочниці під різні ОС, драйвери й бенчмарки.",
+        "en": "Infrastructure for computer-use agents: sandboxes for different OSes, drivers and benchmarks."
+      },
+      "categories": [
+        "computer-use"
+      ],
+      "type": "framework",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Rust",
+      "license": "MIT",
+      "stars": 37010,
+      "forks": 2812,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 37010
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Активна розробка, ліцензія MIT.",
+          "en": "Active development, MIT license."
+        }
+      },
+      "tags": [
+        "sandbox",
+        "vm",
+        "benchmarks"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T18:00:07Z",
+      "archived": false,
+      "open_issues": 1614,
+      "image": null
+    },
+    {
+      "id": "Skyvern-AI__skyvern",
+      "full_name": "Skyvern-AI/skyvern",
+      "url": "https://github.com/Skyvern-AI/skyvern",
+      "description": {
+        "uk": "Автоматизує робочі процеси в браузері за допомогою AI і комп'ютерного зору, без крихких селекторів.",
+        "en": "Automates browser workflows with AI and computer vision, without brittle selectors."
+      },
+      "categories": [
+        "computer-use"
+      ],
+      "type": "app",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "stars": 23750,
+      "forks": 2287,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 23750
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Зрілий і активний. Ліцензія AGPL-3.0.",
+          "en": "Mature and active. AGPL-3.0 license."
+        }
+      },
+      "tags": [
+        "browser",
+        "workflows",
+        "rpa"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:45:53Z",
+      "archived": false,
+      "open_issues": 336,
+      "image": null
+    },
+    {
+      "id": "remotion-dev__remotion",
+      "full_name": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "description": {
+        "uk": "Робить відео програмно на React: кожен кадр як компонент. На ньому працюють багато відеоскілів для агентів.",
+        "en": "Makes videos programmatically with React: every frame is a component. Many agent video skills build on it."
+      },
+      "categories": [
+        "video"
+      ],
+      "type": "framework",
+      "compat": [],
+      "language": "TypeScript",
+      "license": null,
+      "stars": 81323,
+      "forks": 7193,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 81323
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Зрілий і активний. Ліцензія власна: безкоштовно для окремих людей і малих команд, компаніям потрібна платна.",
+          "en": "Mature and active. Custom license: free for individuals and small teams, companies need a paid one."
+        }
+      },
+      "tags": [
+        "react",
+        "rendering"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T16:26:13Z",
+      "archived": false,
+      "open_issues": 333,
+      "image": null
+    },
+    {
+      "id": "hexgrad__kokoro",
+      "full_name": "hexgrad/kokoro",
+      "url": "https://github.com/hexgrad/kokoro",
+      "description": {
+        "uk": "Маленька відкрита модель синтезу мови на 82 млн параметрів з якісним звучанням.",
+        "en": "Small open text-to-speech model with 82M parameters and good-quality voice."
+      },
+      "categories": [
+        "audio"
+      ],
+      "type": "tool",
+      "compat": [],
+      "language": "JavaScript",
+      "license": "Apache-2.0",
+      "stars": 11010,
+      "forks": 1284,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 11010
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Стабільна модель, Apache-2.0, але код не оновлювався з серпня 2025.",
+          "en": "Stable model, Apache-2.0, but the code hasn't been updated since August 2025."
+        }
+      },
+      "tags": [
+        "tts",
+        "voice"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2025-08-06T22:28:53Z",
+      "archived": false,
+      "open_issues": 241,
+      "image": null
+    },
+    {
+      "id": "resemble-ai__chatterbox",
+      "full_name": "resemble-ai/chatterbox",
+      "url": "https://github.com/resemble-ai/chatterbox",
+      "description": {
+        "uk": "Відкрита модель синтезу мови від Resemble AI з керуванням емоціями й клонуванням голосу.",
+        "en": "Open text-to-speech model from Resemble AI with emotion control and voice cloning."
+      },
+      "categories": [
+        "audio"
+      ],
+      "type": "tool",
+      "compat": [],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 29211,
+      "forks": 3946,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 29211
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Популярна, ліцензія MIT. Останні коміти в листопаді 2026.",
+          "en": "Popular, MIT license. Last commits in November 2026."
+        }
+      },
+      "tags": [
+        "tts",
+        "voice-cloning"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-11-04T18:48:12Z",
+      "archived": false,
+      "open_issues": 403,
+      "image": null
+    },
+    {
+      "id": "Comfy-Org__ComfyUI",
+      "full_name": "Comfy-Org/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "description": {
+        "uk": "Модульний інтерфейс із вузлів для генерації зображень і відео дифузійними моделями, з API.",
+        "en": "Node-based modular interface for generating images and video with diffusion models, with an API."
+      },
+      "categories": [
+        "image",
+        "video"
+      ],
+      "type": "app",
+      "compat": [],
+      "language": "Python",
+      "license": "GPL-3.0",
+      "stars": 152869,
+      "forks": 18462,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 152869
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Найпопулярніший інструмент у своїй ніші, активна розробка, GPL-3.0.",
+          "en": "The most popular tool in its niche, active development, GPL-3.0."
+        }
+      },
+      "tags": [
+        "stable-diffusion",
+        "nodes"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T14:05:14Z",
+      "archived": false,
+      "open_issues": 5947,
+      "image": null
+    },
+    {
+      "id": "ollama__ollama",
+      "full_name": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "description": {
+        "uk": "Запускає відкриті мовні моделі на своєму комп'ютері однією командою.",
+        "en": "Runs open language models on your own computer with a single command."
+      },
+      "categories": [
+        "local-llm"
+      ],
+      "type": "engine",
+      "compat": [],
+      "language": "Go",
+      "license": "MIT",
+      "stars": 191281,
+      "forks": 19859,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 191281
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Дуже популярний, активний, ліцензія MIT.",
+          "en": "Very popular, active, MIT license."
+        }
+      },
+      "tags": [
+        "llm",
+        "offline"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T04:44:23Z",
+      "archived": false,
+      "open_issues": 5347,
+      "image": null
+    },
+    {
+      "id": "ggml-org__llama-cpp",
+      "full_name": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "description": {
+        "uk": "Запуск мовних моделей на C/C++ на звичайному залізі, включно з ноутбуками й телефонами.",
+        "en": "Runs language models in C/C++ on ordinary hardware, including laptops and phones."
+      },
+      "categories": [
+        "local-llm"
+      ],
+      "type": "engine",
+      "compat": [],
+      "language": "C++",
+      "license": "MIT",
+      "stars": 140523,
+      "forks": 27771,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 140523
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Основа багатьох локальних інструментів, активна розробка, ліцензія MIT.",
+          "en": "The base of many local tools, active development, MIT license."
+        }
+      },
+      "tags": [
+        "gguf",
+        "inference"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:51:13Z",
+      "archived": false,
+      "open_issues": 3398,
+      "image": null
+    },
+    {
+      "id": "vllm-project__vllm",
+      "full_name": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "description": {
+        "uk": "Швидкий рушій для обслуговування мовних моделей на серверах з GPU.",
+        "en": "Fast engine for serving language models on GPU servers."
+      },
+      "categories": [
+        "local-llm"
+      ],
+      "type": "engine",
+      "compat": [],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 99529,
+      "forks": 26764,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-24",
+          "stars": 99529
+        }
+      ],
+      "quality": {
+        "level": "ready",
+        "note": {
+          "uk": "Промисловий стандарт, активна розробка, Apache-2.0.",
+          "en": "Industry standard, active development, Apache-2.0."
+        }
+      },
+      "tags": [
+        "inference",
+        "gpu",
+        "serving"
+      ],
+      "added_at": "2026-12-24",
+      "pushed_at": "2026-12-24T17:44:35Z",
+      "archived": false,
+      "open_issues": 14073,
+      "image": null
     }
   ]
 }

@@ -1,39 +1,154 @@
 {
   "categories": {
-    "mcp":                 { "uk": "MCP",                "en": "MCP" },
-    "skills":              { "uk": "Skills",             "en": "Skills" },
-    "coding-agents":       { "uk": "Кодинг-агенти",      "en": "Coding agents" },
-    "agent-frameworks":    { "uk": "Фреймворки агентів", "en": "Agent frameworks" },
-    "3d":                  { "uk": "3D",                 "en": "3D" },
-    "gamedev":             { "uk": "Геймдев",            "en": "Gamedev" },
-    "video":               { "uk": "Відео",              "en": "Video" },
-    "content":             { "uk": "Контент і YouTube",  "en": "Content & YouTube" },
-    "security":            { "uk": "Безпека",            "en": "Security" },
-    "reverse-engineering": { "uk": "Реверс-інжиніринг",  "en": "Reverse engineering" },
-    "rag":                 { "uk": "Пошук і RAG",        "en": "Search & RAG" },
-    "tokens":              { "uk": "Економія токенів",   "en": "Token savings" }
+    "mcp": {
+      "uk": "MCP",
+      "en": "MCP"
+    },
+    "skills": {
+      "uk": "Skills",
+      "en": "Skills"
+    },
+    "coding-agents": {
+      "uk": "Кодинг-агенти",
+      "en": "Coding agents"
+    },
+    "agent-frameworks": {
+      "uk": "Фреймворки агентів",
+      "en": "Agent frameworks"
+    },
+    "memory": {
+      "uk": "Пам'ять агентів",
+      "en": "Agent memory"
+    },
+    "computer-use": {
+      "uk": "Керування комп'ютером",
+      "en": "Computer use"
+    },
+    "rag": {
+      "uk": "Пошук і RAG",
+      "en": "Search & RAG"
+    },
+    "3d": {
+      "uk": "3D",
+      "en": "3D"
+    },
+    "gamedev": {
+      "uk": "Геймдев",
+      "en": "Gamedev"
+    },
+    "video": {
+      "uk": "Відео",
+      "en": "Video"
+    },
+    "image": {
+      "uk": "Зображення",
+      "en": "Images"
+    },
+    "audio": {
+      "uk": "Голос і аудіо",
+      "en": "Voice & audio"
+    },
+    "content": {
+      "uk": "Контент і YouTube",
+      "en": "Content & YouTube"
+    },
+    "security": {
+      "uk": "Безпека",
+      "en": "Security"
+    },
+    "reverse-engineering": {
+      "uk": "Реверс-інжиніринг",
+      "en": "Reverse engineering"
+    },
+    "tokens": {
+      "uk": "Економія токенів",
+      "en": "Token savings"
+    },
+    "local-llm": {
+      "uk": "Локальні моделі",
+      "en": "Local models"
+    }
   },
   "types": {
-    "mcp-server": { "uk": "MCP-сервер", "en": "MCP server" },
-    "skill":      { "uk": "Скіл",       "en": "Skill" },
-    "plugin":     { "uk": "Плагін",     "en": "Plugin" },
-    "framework":  { "uk": "Фреймворк",  "en": "Framework" },
-    "app":        { "uk": "Застосунок", "en": "App" },
-    "engine":     { "uk": "Рушій",      "en": "Engine" },
-    "tool":       { "uk": "Інструмент", "en": "Tool" }
+    "agent": {
+      "uk": "Агент",
+      "en": "Agent"
+    },
+    "mcp-server": {
+      "uk": "MCP-сервер",
+      "en": "MCP server"
+    },
+    "skill": {
+      "uk": "Скіл",
+      "en": "Skill"
+    },
+    "plugin": {
+      "uk": "Плагін",
+      "en": "Plugin"
+    },
+    "framework": {
+      "uk": "Фреймворк",
+      "en": "Framework"
+    },
+    "app": {
+      "uk": "Застосунок",
+      "en": "App"
+    },
+    "engine": {
+      "uk": "Рушій",
+      "en": "Engine"
+    },
+    "tool": {
+      "uk": "Інструмент",
+      "en": "Tool"
+    }
   },
   "compat": {
-    "claude-code": { "uk": "Claude Code", "en": "Claude Code" },
-    "cursor":      { "uk": "Cursor",      "en": "Cursor" },
-    "codex":       { "uk": "Codex",       "en": "Codex" },
-    "antigravity": { "uk": "Antigravity", "en": "Antigravity" },
-    "copilot":     { "uk": "Copilot",     "en": "Copilot" },
-    "any-mcp":     { "uk": "Будь-який MCP-клієнт", "en": "Any MCP client" }
+    "claude-code": {
+      "uk": "Claude Code",
+      "en": "Claude Code"
+    },
+    "cursor": {
+      "uk": "Cursor",
+      "en": "Cursor"
+    },
+    "codex": {
+      "uk": "Codex",
+      "en": "Codex"
+    },
+    "antigravity": {
+      "uk": "Antigravity",
+      "en": "Antigravity"
+    },
+    "copilot": {
+      "uk": "Copilot",
+      "en": "Copilot"
+    },
+    "any-mcp": {
+      "uk": "Будь-який MCP-клієнт",
+      "en": "Any MCP client"
+    }
   },
   "quality": {
-    "ready":      { "uk": "Готово до використання", "en": "Ready to use",       "tone": "good" },
-    "raw":        { "uk": "Сире, але робоче",       "en": "Early but working",  "tone": "mid" },
-    "demo":       { "uk": "Демо або концепт",       "en": "Demo / concept",     "tone": "low" },
-    "suspicious": { "uk": "Підозріле",              "en": "Suspicious",         "tone": "bad" }
+    "ready": {
+      "uk": "Готово до використання",
+      "en": "Ready to use",
+      "tone": "good"
+    },
+    "raw": {
+      "uk": "Сире, але робоче",
+      "en": "Early but working",
+      "tone": "mid"
+    },
+    "demo": {
+      "uk": "Демо або концепт",
+      "en": "Demo / concept",
+      "tone": "low"
+    },
+    "suspicious": {
+      "uk": "Підозріле",
+      "en": "Suspicious",
+      "tone": "bad"
+    }
   }
 }

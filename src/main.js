@@ -166,7 +166,7 @@ function computeResults() {
   const sort = hits && state.sort === 'relevance' ? 'relevance' : state.sort;
   const cmp = {
     relevance: (a, b) => hits.get(a.id) - hits.get(b.id),
-    added: (a, b) => b._added - a._added || (b._growth ?? 0) - (a._growth ?? 0),
+    added: (a, b) => b._added - a._added || (b._growth ?? 0) - (a._growth ?? 0) || (b.stars ?? 0) - (a.stars ?? 0),
     stars: (a, b) => (b.stars ?? 0) - (a.stars ?? 0),
     growth: (a, b) => (b._growth ?? -1) - (a._growth ?? -1),
     updated: (a, b) => b._pushed - a._pushed || b._added - a._added,
