@@ -1,4 +1,62 @@
 {
+  "use": {
+    "coding": {
+      "uk": "Програмування",
+      "en": "Coding"
+    },
+    "building-agents": {
+      "uk": "Створення агентів",
+      "en": "Building agents"
+    },
+    "automation": {
+      "uk": "Автоматизація",
+      "en": "Automation"
+    },
+    "knowledge": {
+      "uk": "Пошук і знання",
+      "en": "Research & knowledge"
+    },
+    "3d": {
+      "uk": "3D",
+      "en": "3D"
+    },
+    "gamedev": {
+      "uk": "Геймдев",
+      "en": "Gamedev"
+    },
+    "video": {
+      "uk": "Відео",
+      "en": "Video"
+    },
+    "image": {
+      "uk": "Зображення",
+      "en": "Images"
+    },
+    "audio": {
+      "uk": "Голос і аудіо",
+      "en": "Voice & audio"
+    },
+    "content": {
+      "uk": "YouTube і контент",
+      "en": "YouTube & content"
+    },
+    "docs": {
+      "uk": "Документи й офіс",
+      "en": "Docs & office"
+    },
+    "security": {
+      "uk": "Безпека",
+      "en": "Security"
+    },
+    "reverse-engineering": {
+      "uk": "Реверс-інжиніринг",
+      "en": "Reverse engineering"
+    },
+    "run-models": {
+      "uk": "Запуск моделей у себе",
+      "en": "Running models locally"
+    }
+  },
   "categories": {
     "mcp": {
       "uk": "MCP",
@@ -28,45 +86,13 @@
       "uk": "Пошук і RAG",
       "en": "Search & RAG"
     },
-    "3d": {
-      "uk": "3D",
-      "en": "3D"
-    },
-    "gamedev": {
-      "uk": "Геймдев",
-      "en": "Gamedev"
-    },
-    "video": {
-      "uk": "Відео",
-      "en": "Video"
-    },
-    "image": {
-      "uk": "Зображення",
-      "en": "Images"
-    },
-    "audio": {
-      "uk": "Голос і аудіо",
-      "en": "Voice & audio"
-    },
-    "content": {
-      "uk": "Контент і YouTube",
-      "en": "Content & YouTube"
-    },
-    "security": {
-      "uk": "Безпека",
-      "en": "Security"
-    },
-    "reverse-engineering": {
-      "uk": "Реверс-інжиніринг",
-      "en": "Reverse engineering"
+    "local-llm": {
+      "uk": "Локальні моделі",
+      "en": "Local models"
     },
     "tokens": {
       "uk": "Економія токенів",
       "en": "Token savings"
-    },
-    "local-llm": {
-      "uk": "Локальні моделі",
-      "en": "Local models"
     }
   },
   "types": {

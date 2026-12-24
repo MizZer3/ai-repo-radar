@@ -9,9 +9,11 @@
         "uk": "Рушій реверс-інжинірингу для AI-агентів: розбирає програми, бібліотеки й прошивки на C-псевдокод, показує виклики й перехресні посилання. Є CLI і MCP-сервер.",
         "en": "Reverse engineering engine for AI agents: decompiles programs, libraries and firmware into C pseudocode with callers and cross-references. Ships as a CLI and an MCP server."
       },
-      "categories": [
+      "use": [
         "reverse-engineering",
-        "security",
+        "security"
+      ],
+      "categories": [
         "mcp"
       ],
       "type": "tool",
@@ -67,8 +69,11 @@
         "uk": "Відкритий AI-відеоредактор від HeyGen: агент пише відео як HTML з анімаціями, а рушій рендерить його в MP4. Є редактор і скіли для агентів.",
         "en": "Open-source AI video editor from HeyGen: the agent writes a video as animated HTML and the engine renders it to MP4. Comes with an editor and agent skills."
       },
-      "categories": [
+      "use": [
         "video",
+        "content"
+      ],
+      "categories": [
         "skills",
         "mcp"
       ],
@@ -125,6 +130,9 @@
         "uk": "Плагін і MCP-сервер, що не пускає сирий вивід інструментів у контекст кодинг-агента і зберігає стан сесії. Працює з 17 платформами.",
         "en": "Plugin and MCP server that keeps raw tool output out of a coding agent's context and saves session state. Works with 17 platforms."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "coding-agents",
         "tokens",
@@ -184,8 +192,10 @@
         "uk": "Легкий 3D-рушій на Rust (1,2 МБ) для AI-агентів замість headless Blender. Моделювання через CLI, WASM або MCP-сервер, експорт у GLB, STEP і 3MF.",
         "en": "Lightweight Rust 3D engine (1.2 MB) for AI agents instead of headless Blender. Model through a CLI, WASM or an MCP server, export to GLB, STEP and 3MF."
       },
+      "use": [
+        "3d"
+      ],
       "categories": [
-        "3d",
         "mcp"
       ],
       "type": "engine",
@@ -241,8 +251,11 @@
         "uk": "Скіл, з яким агент робить піксель-арт ігри й анімації. Освітлення рахує вбудований WebGL2-рушій без залежностей.",
         "en": "Skill that lets an agent make pixel-art games and animations. Lighting comes from a built-in zero-dependency WebGL2 engine."
       },
-      "categories": [
+      "use": [
         "gamedev",
+        "image"
+      ],
+      "categories": [
         "skills"
       ],
       "type": "skill",
@@ -295,9 +308,10 @@
         "uk": "AI-пентестер для вебзастосунків і API: читає код, шукає вразливості й підтверджує їх робочим експлойтом. Запуск локально або в CI.",
         "en": "AI pentester for web apps and APIs: reads the code, finds vulnerabilities and confirms them with a working exploit. Runs locally or in CI."
       },
-      "categories": [
+      "use": [
         "security"
       ],
+      "categories": [],
       "type": "tool",
       "compat": [],
       "language": "TypeScript",
@@ -346,6 +360,10 @@
         "uk": "Застосунок для керування командою AI-агентів як компанією: оргструктура, задачі, бюджети й контроль. Підключає Claude Code, Codex, Cursor та інших.",
         "en": "App for running a team of AI agents like a company: org chart, tasks, budgets and oversight. Connects Claude Code, Codex, Cursor and more."
       },
+      "use": [
+        "building-agents",
+        "coding"
+      ],
       "categories": [
         "agent-frameworks",
         "coding-agents"
@@ -403,9 +421,11 @@
         "uk": "94 скіли для роботи агента в Blender: від чорнової форми до експорту в ігровий рушій. Працює через аддон BlenderMCP.",
         "en": "94 skills for agent work in Blender, from blockout to game-engine export. Runs through the BlenderMCP add-on."
       },
-      "categories": [
+      "use": [
         "3d",
-        "gamedev",
+        "gamedev"
+      ],
+      "categories": [
         "skills",
         "mcp"
       ],
@@ -460,6 +480,9 @@
         "uk": "Python-фреймворк для команд AI-агентів з пам'яттю, інструментами й обмеженнями. Може працювати повністю офлайн з локальними моделями.",
         "en": "Python framework for teams of AI agents with memory, tools and guardrails. Can run fully offline with local models."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "agent-frameworks",
         "mcp"
@@ -517,8 +540,10 @@
         "uk": "11 скілів для Claude для ведення YouTube-каналу: сценарії, назви й обкладинки, аналіз утримання, нарізка Shorts.",
         "en": "11 Claude skills for running a YouTube channel: scripts, titles and thumbnails, retention analysis, Shorts extraction."
       },
+      "use": [
+        "content"
+      ],
       "categories": [
-        "content",
         "skills"
       ],
       "type": "skill",
@@ -570,6 +595,9 @@
         "uk": "Агент-«бібліотекар»: шукає по файлах, пошті й нотатках на комп'ютері, відповідає з посиланнями й наводить лад у файлах. Є CLI, TUI і MCP-сервер.",
         "en": "Librarian agent: searches files, mail and notes on your computer, answers with citations and tidies up files. Has a CLI, TUI and MCP server."
       },
+      "use": [
+        "knowledge"
+      ],
       "categories": [
         "rag",
         "mcp"
@@ -627,6 +655,9 @@
         "uk": "Плагін від Microsoft, що знижує витрати токенів кодинг-агентів: запам'ятовує факти про репо, прибирає зайві інструменти й ловить зациклення.",
         "en": "Microsoft plugin that cuts coding agents' token costs: remembers repo facts, prunes unused tools and catches failure loops."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "coding-agents",
         "tokens"
@@ -683,6 +714,9 @@
         "uk": "Агент від NVIDIA для керування комп'ютером: виконує завдання на робочому столі, у браузері й терміналі на окремій машині.",
         "en": "NVIDIA agent for computer use: carries out desktop, browser and terminal tasks on a separate machine."
       },
+      "use": [
+        "automation"
+      ],
       "categories": [
         "computer-use"
       ],
@@ -728,6 +762,10 @@
         "uk": "Записує мережевий трафік сайту і генерує з нього типізований API-клієнт на 10 мовах. Має скіл для кодинг-агентів.",
         "en": "Records a site's network traffic and generates a typed API client in 10 languages. Ships a skill for coding agents."
       },
+      "use": [
+        "coding",
+        "automation"
+      ],
       "categories": [
         "skills",
         "coding-agents"
@@ -776,8 +814,11 @@
         "uk": "Скіл, з яким кодинг-агент знімає короткі промо-ролики й моушн-дизайн прямо з коду на Remotion або HyperFrames.",
         "en": "Skill that lets a coding agent make short launch films and motion design from code with Remotion or HyperFrames."
       },
-      "categories": [
+      "use": [
         "video",
+        "content"
+      ],
+      "categories": [
         "skills"
       ],
       "type": "skill",
@@ -823,6 +864,9 @@
         "uk": "Керування комп'ютером для агентів на Rust: бачить екран, рухає мишею й клавіатурою на Linux, macOS і Windows. Є MCP-сервер.",
         "en": "Rust desktop control for agents: watches the screen and drives mouse and keyboard on Linux, macOS and Windows. Has an MCP server."
       },
+      "use": [
+        "automation"
+      ],
       "categories": [
         "computer-use",
         "mcp"
@@ -871,6 +915,10 @@
         "uk": "Локальний агент для macOS на моделі Gemma: читає екран і пропонує дії без хмари. За замовчуванням лише показує, що зробив би.",
         "en": "Local macOS agent on a Gemma model: reads the screen and suggests actions with no cloud. By default it only previews what it would do."
       },
+      "use": [
+        "automation",
+        "run-models"
+      ],
       "categories": [
         "computer-use",
         "local-llm"
@@ -914,8 +962,10 @@
         "uk": "Скіл для Claude Code: з відео з телефона відтворює місце в Blender у реальному масштабі й позначає, що виміряно, а що вгадано.",
         "en": "Claude Code skill that rebuilds a place from a phone video in Blender at real scale, marking what is measured and what is guessed."
       },
+      "use": [
+        "3d"
+      ],
       "categories": [
-        "3d",
         "skills"
       ],
       "type": "skill",
@@ -959,8 +1009,10 @@
         "uk": "Рушій 3D-моделювання й рендеру для агентів в одному файлі: будує деталі зі скриптів і експортує GLB, STL або OBJ.",
         "en": "Single-file 3D modeling and rendering engine for agents: builds parts from scripts and exports GLB, STL or OBJ."
       },
+      "use": [
+        "3d"
+      ],
       "categories": [
-        "3d",
         "skills"
       ],
       "type": "engine",
@@ -1002,6 +1054,9 @@
         "uk": "Пам'ять для AI-агентів, яка вчиться: запам'ятовує, пригадує й робить висновки з досвіду в окремих банках пам'яті.",
         "en": "Memory for AI agents that learns: stores, recalls and reflects on experience in separate memory banks."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "memory",
         "mcp"
@@ -1051,8 +1106,10 @@
         "uk": "MCP-сервер для Blender на Rust: 21 інструмент для моделювання, матеріалів, анімації й рендеру, з пакетним виконанням.",
         "en": "Rust MCP server for Blender: 21 tools for modeling, materials, animation and rendering, with batched calls."
       },
+      "use": [
+        "3d"
+      ],
       "categories": [
-        "3d",
         "mcp"
       ],
       "type": "mcp-server",
@@ -1096,6 +1153,9 @@
         "uk": "Фреймворк на TypeScript для довготривалих агентів і команд агентів, які вчаться з власної роботи.",
         "en": "TypeScript framework for long-running agents and agent teams that learn from their own work."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "agent-frameworks",
         "mcp"
@@ -1140,8 +1200,10 @@
         "uk": "Перетворює будь-яку тему на браузерну гру, правила якої вчать цю тему. Ще дає ігрові середовища для навчання агентів.",
         "en": "Turns any topic into a browser game whose rules teach it. Also offers game environments for training agents."
       },
+      "use": [
+        "gamedev"
+      ],
       "categories": [
-        "gamedev",
         "skills"
       ],
       "type": "tool",
@@ -1188,8 +1250,10 @@
         "uk": "Blender без інтерфейсу для агентів: фоновий процес, CLI і MCP, а сцени пишуться на JavaScript замість Python.",
         "en": "Headless Blender for agents: a background daemon, CLI and MCP, with scenes written in JavaScript instead of Python."
       },
+      "use": [
+        "3d"
+      ],
       "categories": [
-        "3d",
         "mcp"
       ],
       "type": "tool",
@@ -1232,6 +1296,9 @@
         "uk": "Перетворює старий Android-телефон на MCP-сервер, щоб агент відкривав застосунки, читав екран і відповідав на сповіщення.",
         "en": "Turns a spare Android phone into an MCP server so an agent can open apps, read the screen and answer notifications."
       },
+      "use": [
+        "automation"
+      ],
       "categories": [
         "computer-use",
         "mcp"
@@ -1276,6 +1343,9 @@
         "uk": "Офіційні приклади MCP-серверів від авторів протоколу: файли, git, пам'ять, пошук та інші.",
         "en": "Official reference MCP servers from the protocol authors: files, git, memory, fetch and more."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "mcp"
       ],
@@ -1323,6 +1393,9 @@
         "uk": "Офіційний MCP-сервер GitHub: агент читає й змінює issues, PR, код і Actions у твоїх репо.",
         "en": "GitHub's official MCP server: lets an agent read and change issues, PRs, code and Actions in your repos."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "mcp",
         "coding-agents"
@@ -1372,6 +1445,10 @@
         "uk": "MCP-сервер від Microsoft, що дає агенту керувати браузером через Playwright за деревом доступності сторінки.",
         "en": "Microsoft MCP server that lets an agent drive a browser through Playwright using the page's accessibility tree."
       },
+      "use": [
+        "automation",
+        "coding"
+      ],
       "categories": [
         "mcp",
         "computer-use"
@@ -1421,6 +1498,9 @@
         "uk": "MCP-сервер від команди Chrome DevTools: агент бачить консоль, мережу й продуктивність сторінки та налагоджує її.",
         "en": "MCP server from the Chrome DevTools team: the agent sees the console, network and performance of a page and debugs it."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "mcp",
         "coding-agents"
@@ -1470,6 +1550,9 @@
         "uk": "Підтягує агенту свіжу документацію бібліотек потрібної версії, щоб він не вигадував застарілі API.",
         "en": "Feeds the agent up-to-date docs for the exact library version, so it stops inventing outdated APIs."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "mcp",
         "coding-agents"
@@ -1517,6 +1600,9 @@
         "uk": "MCP-набір для кодингу: семантичний пошук і редагування коду на рівні символів, як у IDE.",
         "en": "MCP toolkit for coding: semantic code search and symbol-level editing, like an IDE."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "mcp",
         "coding-agents",
@@ -1565,8 +1651,10 @@
         "uk": "Спільнотний плагін, що дає будь-якій мовній моделі керувати Blender: створювати й змінювати 3D-сцени.",
         "en": "Community plugin that lets any LLM control Blender: create and edit 3D scenes."
       },
+      "use": [
+        "3d"
+      ],
       "categories": [
-        "3d",
         "mcp"
       ],
       "type": "mcp-server",
@@ -1611,10 +1699,12 @@
         "uk": "Міст між AI-асистентами й редактором Unity: агент керує сценами, ассетами й скриптами.",
         "en": "Bridge between AI assistants and the Unity Editor: the agent manages scenes, assets and scripts."
       },
-      "categories": [
+      "use": [
         "gamedev",
-        "mcp",
         "3d"
+      ],
+      "categories": [
+        "mcp"
       ],
       "type": "mcp-server",
       "compat": [
@@ -1659,8 +1749,10 @@
         "uk": "MCP-сервер для рушія Godot: запускає редактор, проєкти й читає вивід налагодження.",
         "en": "MCP server for the Godot engine: launches the editor and projects and reads debug output."
       },
+      "use": [
+        "gamedev"
+      ],
       "categories": [
-        "gamedev",
         "mcp"
       ],
       "type": "mcp-server",
@@ -1705,9 +1797,11 @@
         "uk": "Поєднує IDA Pro з мовними моделями через MCP, щоб агент допомагав з реверс-інжинірингом.",
         "en": "Connects IDA Pro to language models over MCP so an agent can help with reverse engineering."
       },
-      "categories": [
+      "use": [
         "reverse-engineering",
-        "security",
+        "security"
+      ],
+      "categories": [
         "mcp"
       ],
       "type": "mcp-server",
@@ -1752,9 +1846,11 @@
         "uk": "MCP-сервер для Ghidra: агент аналізує й перейменовує функції в бінарниках через безкоштовний декомпілятор.",
         "en": "MCP server for Ghidra: the agent analyses and renames functions in binaries through the free decompiler."
       },
-      "categories": [
+      "use": [
         "reverse-engineering",
-        "security",
+        "security"
+      ],
+      "categories": [
         "mcp"
       ],
       "type": "mcp-server",
@@ -1799,6 +1895,10 @@
         "uk": "Офіційний набір Agent Skills від Anthropic: документи, таблиці, презентації, дизайн та інші готові скіли.",
         "en": "Anthropic's official Agent Skills collection: documents, spreadsheets, slides, design and other ready skills."
       },
+      "use": [
+        "docs",
+        "coding"
+      ],
       "categories": [
         "skills"
       ],
@@ -1843,6 +1943,9 @@
         "uk": "Набір скілів і методологія розробки для кодинг-агентів: планування, TDD, налагодження й рев'ю.",
         "en": "Skills framework and development method for coding agents: planning, TDD, debugging and review."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "skills",
         "coding-agents"
@@ -1890,6 +1993,9 @@
         "uk": "Офіційний репо Claude Code від Anthropic: агент для кодингу в терміналі. Тут issues, плагіни й приклади.",
         "en": "Anthropic's official Claude Code repo: an agentic coding tool for the terminal. Issues, plugins and examples live here."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "coding-agents"
       ],
@@ -1931,6 +2037,9 @@
         "uk": "Кодинг-агент OpenAI для термінала на Rust: читає, змінює й запускає код у твоєму проєкті.",
         "en": "OpenAI's terminal coding agent in Rust: reads, edits and runs code in your project."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "coding-agents"
       ],
@@ -1973,6 +2082,9 @@
         "uk": "Відкритий кодинг-агент для термінала, що працює з десятками моделей різних провайдерів.",
         "en": "Open-source terminal coding agent that works with dozens of models from many providers."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "coding-agents"
       ],
@@ -2015,6 +2127,9 @@
         "uk": "Автономний кодинг-агент як розширення для IDE, CLI або SDK, з підтвердженням кожного кроку.",
         "en": "Autonomous coding agent as an IDE extension, CLI or SDK, with approval for each step."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "coding-agents"
       ],
@@ -2058,6 +2173,9 @@
         "uk": "Парне програмування з AI в терміналі: агент править код і сам робить git-коміти.",
         "en": "AI pair programming in the terminal: the agent edits code and makes git commits itself."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "coding-agents"
       ],
@@ -2100,6 +2218,9 @@
         "uk": "Платформа AI-розробників: агенти пишуть код, запускають команди й переглядають веб у пісочниці.",
         "en": "Platform for AI developers: agents write code, run commands and browse the web in a sandbox."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "coding-agents",
         "agent-frameworks"
@@ -2144,6 +2265,9 @@
         "uk": "Відкритий кодинг-агент для VS Code і JetBrains, а також CLI з перевірками в CI.",
         "en": "Open-source coding agent for VS Code and JetBrains, plus a CLI with CI checks."
       },
+      "use": [
+        "coding"
+      ],
       "categories": [
         "coding-agents"
       ],
@@ -2188,6 +2312,9 @@
         "uk": "Фреймворк для надійних агентів у вигляді графів станів: з пам'яттю, паузами на людину й відновленням.",
         "en": "Framework for resilient agents as state graphs: with memory, human-in-the-loop pauses and recovery."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "agent-frameworks"
       ],
@@ -2231,6 +2358,9 @@
         "uk": "Фреймворк для команд агентів з ролями, які разом виконують складні завдання.",
         "en": "Framework for teams of role-playing agents that work together on complex tasks."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "agent-frameworks"
       ],
@@ -2274,6 +2404,9 @@
         "uk": "Легкий фреймворк OpenAI для багатоагентних сценаріїв: передача задач між агентами, обмеження й трасування.",
         "en": "OpenAI's lightweight framework for multi-agent workflows: handoffs, guardrails and tracing."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "agent-frameworks"
       ],
@@ -2317,6 +2450,9 @@
         "uk": "Фреймворк агентів від авторів Pydantic: типізовані агенти на Python з будь-якими моделями.",
         "en": "Agent framework from the Pydantic team: typed Python agents with any model."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "agent-frameworks"
       ],
@@ -2360,6 +2496,9 @@
         "uk": "Платформа для створення й запуску агентів з пам'яттю, знаннями й інструментами.",
         "en": "Platform for building and running agents with memory, knowledge and tools."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "agent-frameworks"
       ],
@@ -2403,6 +2542,9 @@
         "uk": "Мінімалістична бібліотека Hugging Face для агентів, які думають кодом замість JSON.",
         "en": "Hugging Face's minimal library for agents that think in code instead of JSON."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "agent-frameworks"
       ],
@@ -2446,6 +2588,9 @@
         "uk": "Шар пам'яті для AI-агентів і застосунків: запам'ятовує факти про користувача між сесіями.",
         "en": "Memory layer for AI agents and apps: remembers facts about the user across sessions."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "memory",
         "mcp"
@@ -2492,6 +2637,10 @@
         "uk": "Будує графи знань у реальному часі для агентів: факти зі зв'язками й часом, коли вони були правдою.",
         "en": "Builds real-time knowledge graphs for agents: facts with relations and when they were true."
       },
+      "use": [
+        "building-agents",
+        "knowledge"
+      ],
       "categories": [
         "memory",
         "rag",
@@ -2539,6 +2688,9 @@
         "uk": "Платформа для агентів зі станом і довгою пам'яттю, які вчаться й покращуються з часом.",
         "en": "Platform for stateful agents with long-term memory that learn and improve over time."
       },
+      "use": [
+        "building-agents"
+      ],
       "categories": [
         "memory",
         "agent-frameworks"
@@ -2583,6 +2735,9 @@
         "uk": "RAG-рушій з глибоким розбором документів: таблиці, PDF і сканування перетворює на базу для відповідей агента.",
         "en": "RAG engine with deep document parsing: turns tables, PDFs and scans into a knowledge base for agent answers."
       },
+      "use": [
+        "knowledge"
+      ],
       "categories": [
         "rag"
       ],
@@ -2627,6 +2782,10 @@
         "uk": "Платформа для обробки документів і RAG: підключає твої дані до мовних моделей і агентів.",
         "en": "Document processing and RAG platform: connects your data to language models and agents."
       },
+      "use": [
+        "knowledge",
+        "building-agents"
+      ],
       "categories": [
         "rag",
         "agent-frameworks"
@@ -2672,6 +2831,9 @@
         "uk": "RAG на графах від Microsoft: витягує з текстів сутності й зв'язки, щоб відповідати на питання про весь корпус.",
         "en": "Microsoft's graph-based RAG: extracts entities and relations from text to answer questions about a whole corpus."
       },
+      "use": [
+        "knowledge"
+      ],
       "categories": [
         "rag"
       ],
@@ -2713,6 +2875,9 @@
         "uk": "Дає AI-агентам керувати браузером: відкривати сайти, клікати, заповнювати форми.",
         "en": "Lets AI agents control a browser: open sites, click and fill in forms."
       },
+      "use": [
+        "automation"
+      ],
       "categories": [
         "computer-use"
       ],
@@ -2756,6 +2921,9 @@
         "uk": "Інфраструктура для агентів, що керують комп'ютером: пісочниці під різні ОС, драйвери й бенчмарки.",
         "en": "Infrastructure for computer-use agents: sandboxes for different OSes, drivers and benchmarks."
       },
+      "use": [
+        "automation"
+      ],
       "categories": [
         "computer-use"
       ],
@@ -2800,6 +2968,9 @@
         "uk": "Автоматизує робочі процеси в браузері за допомогою AI і комп'ютерного зору, без крихких селекторів.",
         "en": "Automates browser workflows with AI and computer vision, without brittle selectors."
       },
+      "use": [
+        "automation"
+      ],
       "categories": [
         "computer-use"
       ],
@@ -2844,9 +3015,10 @@
         "uk": "Робить відео програмно на React: кожен кадр як компонент. На ньому працюють багато відеоскілів для агентів.",
         "en": "Makes videos programmatically with React: every frame is a component. Many agent video skills build on it."
       },
-      "categories": [
+      "use": [
         "video"
       ],
+      "categories": [],
       "type": "framework",
       "compat": [],
       "language": "TypeScript",
@@ -2885,9 +3057,10 @@
         "uk": "Маленька відкрита модель синтезу мови на 82 млн параметрів з якісним звучанням.",
         "en": "Small open text-to-speech model with 82M parameters and good-quality voice."
       },
-      "categories": [
+      "use": [
         "audio"
       ],
+      "categories": [],
       "type": "tool",
       "compat": [],
       "language": "JavaScript",
@@ -2926,9 +3099,11 @@
         "uk": "Відкрита модель синтезу мови від Resemble AI з керуванням емоціями й клонуванням голосу.",
         "en": "Open text-to-speech model from Resemble AI with emotion control and voice cloning."
       },
-      "categories": [
-        "audio"
+      "use": [
+        "audio",
+        "content"
       ],
+      "categories": [],
       "type": "tool",
       "compat": [],
       "language": "Python",
@@ -2967,10 +3142,11 @@
         "uk": "Модульний інтерфейс із вузлів для генерації зображень і відео дифузійними моделями, з API.",
         "en": "Node-based modular interface for generating images and video with diffusion models, with an API."
       },
-      "categories": [
+      "use": [
         "image",
         "video"
       ],
+      "categories": [],
       "type": "app",
       "compat": [],
       "language": "Python",
@@ -3009,6 +3185,9 @@
         "uk": "Запускає відкриті мовні моделі на своєму комп'ютері однією командою.",
         "en": "Runs open language models on your own computer with a single command."
       },
+      "use": [
+        "run-models"
+      ],
       "categories": [
         "local-llm"
       ],
@@ -3050,6 +3229,9 @@
         "uk": "Запуск мовних моделей на C/C++ на звичайному залізі, включно з ноутбуками й телефонами.",
         "en": "Runs language models in C/C++ on ordinary hardware, including laptops and phones."
       },
+      "use": [
+        "run-models"
+      ],
       "categories": [
         "local-llm"
       ],
@@ -3091,6 +3273,9 @@
         "uk": "Швидкий рушій для обслуговування мовних моделей на серверах з GPU.",
         "en": "Fast engine for serving language models on GPU servers."
       },
+      "use": [
+        "run-models"
+      ],
       "categories": [
         "local-llm"
       ],

@@ -1,10 +1,10 @@
 // Додає заготовку репо в repos.json за owner/name. Описи й оцінку треба дописати вручну.
-// Використання: node scripts/add-repo.mjs owner/name [category,category] [type]
+// Використання: node scripts/add-repo.mjs owner/name [tech,tech] [type] [use,use]
 import { readJson, writeJson, REPOS_PATH, gh, today, makeId } from './lib.mjs';
 
-const [fullNameArg, cats = '', type = 'tool'] = process.argv.slice(2);
+const [fullNameArg, cats = '', type = 'tool', uses = ''] = process.argv.slice(2);
 if (!fullNameArg || !/^[\w.-]+\/[\w.-]+$/.test(fullNameArg)) {
-  console.error('Usage: node scripts/add-repo.mjs owner/name [cat1,cat2] [type]');
+  console.error('Usage: node scripts/add-repo.mjs owner/name [tech1,tech2] [type] [use1,use2]');
   process.exit(1);
 }
 const data = await readJson(REPOS_PATH);
@@ -21,6 +21,7 @@ data.repos.unshift({
   full_name,
   url: `https://github.com/${full_name}`,
   description: { uk: 'TODO', en: 'TODO' },
+  use: uses ? uses.split(',') : [],
   categories: cats ? cats.split(',') : [],
   type,
   compat: [],

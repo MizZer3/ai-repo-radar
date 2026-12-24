@@ -4,6 +4,7 @@ import { readJson, REPOS_PATH, TAXONOMY_PATH } from './lib.mjs';
 const tax = await readJson(TAXONOMY_PATH);
 const data = await readJson(REPOS_PATH);
 const errors = [];
+const warnings = [];
 const ids = new Set();
 const names = new Set();
 const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s) && !Number.isNaN(Date.parse(s));
@@ -18,8 +19,13 @@ for (const [i, r] of (data.repos || []).entries()) {
   need(!names.has(r.full_name?.toLowerCase()), `duplicate repo ${r.full_name}`); names.add(r.full_name?.toLowerCase());
   need(r.url === `https://github.com/${r.full_name}`, 'url must be https://github.com/<full_name>');
   need(r.description?.uk && r.description?.en, 'description.uk and description.en are required');
-  need(Array.isArray(r.categories) && r.categories.length > 0, 'at least one category');
-  for (const c of r.categories || []) need(tax.categories[c], `unknown category "${c}" (add it to taxonomy.json)`);
+  // use («для чого») необов'язкове: старі записи без нього теж проходять, але без нього репо не з'явиться в чипах угорі.
+  need(r.use == null || Array.isArray(r.use), 'use must be an array if present');
+  for (const u of r.use || []) need(tax.use?.[u], `unknown use "${u}" (add it to taxonomy.json → use)`);
+  need(Array.isArray(r.categories), 'categories must be an array (can be empty)');
+  for (const c of r.categories || []) need(tax.categories[c] || tax.use?.[c], `unknown category "${c}" (add it to taxonomy.json)`);
+  need((r.use || []).length + (r.categories || []).length > 0, 'needs at least one use or category');
+  if (!(r.use || []).length) warnings.push(`${at}: no "use" yet`);
   need(tax.types[r.type], `unknown type "${r.type}"`);
   need(Array.isArray(r.compat), 'compat must be an array (can be empty)');
   for (const c of r.compat || []) need(tax.compat[c], `unknown compat "${c}"`);
@@ -35,4 +41,5 @@ if (errors.length) {
   console.error(`repos.json has ${errors.length} problem(s):\n- ` + errors.join('\n- '));
   process.exit(1);
 }
+if (warnings.length) console.warn(`Warnings:\n- ` + warnings.join('\n- '));
 console.log(`repos.json OK: ${data.repos.length} repos`);

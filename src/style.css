@@ -185,7 +185,7 @@ h1 { flex: 1 1 auto; min-width: 0; font-size: 17px; margin: 0; font-weight: 650;
 
 .filters { margin-top: 8px; max-height: 55vh; overflow-y: auto; }
 .f-group { margin-top: 10px; }
-.f-group h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--hint); font-weight: 600; }
+.f-group h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--link); font-weight: 700; }
 .f-row { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: center; }
 .switch { display: inline-flex; align-items: center; gap: 8px; }
 .switch input { width: 18px; height: 18px; accent-color: var(--accent); }
@@ -238,6 +238,7 @@ html[data-theme='dark'] .thumb img { filter: brightness(0.92); }
 .growth { color: var(--good); font-weight: 600; }
 .tag { background: var(--bg2); border-radius: 6px; padding: 2px 7px; font-size: 12px; border: 0; }
 .tag.soft { color: var(--hint); }
+.tag.use { color: var(--link); }
 button.tag { cursor: pointer; }
 .q { border-radius: 6px; padding: 2px 7px; font-size: 12px; font-weight: 600; }
 .q-good { background: rgba(31,157,85,0.16); background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
@@ -268,7 +269,7 @@ button.tag { cursor: pointer; }
 .sheet-top { display: flex; justify-content: space-between; align-items: center; }
 html.in-tg .sheet-top #closeDetail { visibility: hidden; } /* у Telegram є системна кнопка «Назад» */
 .sheet h2 { font-size: 21px; margin: 8px 0 6px; word-break: break-word; }
-.sheet h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--hint); margin: 16px 0 6px; }
+.sheet h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--link); font-weight: 700; margin: 16px 0 6px; }
 .lead { font-size: 16px; margin: 10px 0; }
 .note { border-radius: 12px; padding: 10px 12px; margin: 10px 0; background: var(--bg2); }
 .note p { margin: 4px 0; }

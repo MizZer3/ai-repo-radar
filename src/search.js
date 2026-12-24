@@ -13,7 +13,8 @@ export function buildIndex(repos, taxonomy) {
     description: `${r.description?.uk || ''} ${r.description?.en || ''}`,
     tags: [
       ...(r.tags || []),
-      ...(r.categories || []).map((c) => label('categories', c)),
+      ...(r.use || []).map((c) => label('use', c)),
+      ...(r.categories || []).map((c) => label(taxonomy.use?.[c] ? 'use' : 'categories', c)),
       label('types', r.type),
       ...(r.compat || []).map((c) => label('compat', c)),
       r.language || '',

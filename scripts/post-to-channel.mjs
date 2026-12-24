@@ -39,7 +39,7 @@ if (args.catalog) {
   const tax = await readJson(TAXONOMY_PATH);
   const r = data.repos.find((x) => x.id === args.repo || x.full_name === args.repo);
   if (!r) { console.error(`Repo ${args.repo} not found in repos.json`); process.exit(1); }
-  const cats = r.categories.map((c) => '#' + c.replace(/-/g, '_')).join(' ');
+  const cats = [...(r.use || []), ...(r.categories || [])].map((c) => '#' + c.replace(/-/g, '_')).join(' ');
   const growth = r.stars_gain_day ? ` · +${fmt(r.stars_gain_day)}/${lang === 'uk' ? 'день' : 'day'}` : '';
   text = [
     `<b>${esc(r.full_name)}</b>`,

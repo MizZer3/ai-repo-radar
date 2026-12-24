@@ -16,17 +16,18 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[c]));
 
-const GROUPS = ['categories', 'types', 'compat', 'quality', 'langs'];
+// use — «для чого» (чипи вгорі); categories — технологія (у фільтрах).
+const GROUPS = ['use', 'categories', 'types', 'compat', 'quality'];
 const DAY = 86400000;
 
 const state = {
   lang: 'uk',
   query: '',
+  use: new Set(),
   categories: new Set(),
   types: new Set(),
   compat: new Set(),
   quality: new Set(),
-  langs: new Set(),
   period: 'all',
   sort: 'added',
   onlyFav: false,
@@ -46,7 +47,7 @@ const CHROME = {
 };
 
 let data = { repos: [], updated_at: null };
-let taxonomy = { categories: {}, types: {}, compat: {}, quality: {} };
+let taxonomy = { use: {}, categories: {}, types: {}, compat: {}, quality: {} };
 let byId = new Map();
 let index = null;
 let favorites = new Set();
@@ -62,7 +63,11 @@ async function loadData() {
   if (!reposRes.ok || !taxRes.ok) throw new Error('load failed');
   data = await reposRes.json();
   taxonomy = await taxRes.json();
+  taxonomy.use = taxonomy.use || {};
   for (const r of data.repos) {
+    // «Для чого»: з поля use, а для старих записів — з тем, що збігаються з ключами use.
+    r._use = [...new Set([...(r.use || []), ...(r.categories || [])])].filter((k) => taxonomy.use[k]);
+    r._cats = (r.categories || []).filter((k) => taxonomy.categories[k]);
     r._growth = dailyGrowth(r);
     r._added = Date.parse(r.added_at) || 0;
     r._pushed = Date.parse(r.pushed_at) || 0;
@@ -153,11 +158,11 @@ function matches(r, skipGroup) {
     if (set.size === 0) return true;
     return values.some((v) => set.has(v));
   };
-  return test('categories', r.categories || [])
+  return test('use', r._use)
+    && test('categories', r._cats)
     && test('types', [r.type])
     && test('compat', r.compat || [])
-    && test('quality', [r.quality?.level])
-    && test('langs', [r.language || '—']);
+    && test('quality', [r.quality?.level]);
 }
 
 function computeResults() {
@@ -188,7 +193,7 @@ function facetCounts(group, getValues) {
 
 function activeFilterCount() {
   let n = 0;
-  for (const g of GROUPS) if (g !== 'categories') n += state[g].size;
+  for (const g of GROUPS) if (g !== 'use') n += state[g].size;
   if (state.period !== 'all') n++;
   if (state.hideSuspicious) n++;
   return n;
@@ -233,13 +238,13 @@ function chip(group, value, text, count, active) {
 }
 
 function renderCategoryChips() {
-  const counts = facetCounts('categories', (r) => r.categories || []);
-  const keys = Object.keys(taxonomy.categories)
-    .filter((k) => data.repos.some((r) => r.categories?.includes(k)));
-  const allOn = state.categories.size === 0;
+  const counts = facetCounts('use', (r) => r._use);
+  const keys = Object.keys(taxonomy.use).filter((k) => data.repos.some((r) => r._use.includes(k)));
+  const allOn = state.use.size === 0;
+  $('#catChips').setAttribute('aria-label', t(state.lang, 'use'));
   $('#catChips').innerHTML =
-    `<button type="button" class="chip${allOn ? ' on' : ''}" data-group="categories" data-value="" aria-pressed="${allOn}">${esc(t(state.lang, 'all'))}</button>` +
-    keys.map((k) => chip('categories', k, label('categories', k), counts.get(k) || 0, state.categories.has(k))).join('');
+    `<button type="button" class="chip${allOn ? ' on' : ''}" data-group="use" data-value="" aria-pressed="${allOn}">${esc(t(state.lang, 'all'))}</button>` +
+    keys.map((k) => chip('use', k, label('use', k), counts.get(k) || 0, state.use.has(k))).join('');
 }
 
 function renderFiltersPanel() {
@@ -257,11 +262,11 @@ function renderFiltersPanel() {
   const typeCounts = facetCounts('types', (r) => [r.type]);
   const compatCounts = facetCounts('compat', (r) => r.compat || []);
   const qualCounts = facetCounts('quality', (r) => [r.quality?.level]);
-  const langCounts = facetCounts('langs', (r) => [r.language || '—']);
+  const techCounts = facetCounts('categories', (r) => r._cats);
   const usedTypes = used((r) => r.type);
   const usedCompat = used((r) => r.compat);
   const usedQual = used((r) => r.quality?.level);
-  const langs = [...used((r) => r.language || '—')].sort((a, b) => (a === '—') - (b === '—') || a.localeCompare(b));
+  const usedTech = used((r) => r._cats);
 
   panel.innerHTML = [
     section(t(state.lang, 'type'), Object.keys(taxonomy.types).filter((k) => usedTypes.has(k))
@@ -270,8 +275,8 @@ function renderFiltersPanel() {
       .map((k) => chip('compat', k, label('compat', k), compatCounts.get(k) || 0, state.compat.has(k))).join('')),
     section(t(state.lang, 'quality'), Object.keys(taxonomy.quality).filter((k) => usedQual.has(k))
       .map((k) => chip('quality', k, label('quality', k), qualCounts.get(k) || 0, state.quality.has(k))).join('')),
-    section(t(state.lang, 'language'), langs
-      .map((k) => chip('langs', k, k === '—' ? t(state.lang, 'unknown') : k, langCounts.get(k) || 0, state.langs.has(k))).join('')),
+    section(t(state.lang, 'categories'), Object.keys(taxonomy.categories).filter((k) => usedTech.has(k))
+      .map((k) => chip('categories', k, label('categories', k), techCounts.get(k) || 0, state.categories.has(k))).join('')),
     section(t(state.lang, 'added'), ['all', '7', '30']
       .map((p) => `<button type="button" class="chip${state.period === p ? ' on' : ''}" data-period="${p}" aria-pressed="${state.period === p}">${esc(t(state.lang, 'period_' + p))}</button>`).join('')),
     `<section class="f-group f-row">
@@ -311,7 +316,8 @@ function card(r) {
       ${growthText(r)}
       ${qualityBadge(r)}
       <span class="tag">${esc(label('types', r.type))}</span>
-      ${(r.categories || []).slice(0, 3).map((c) => `<span class="tag soft">${esc(label('categories', c))}</span>`).join('')}
+      ${r._use.slice(0, 2).map((c) => `<span class="tag use">${esc(label('use', c))}</span>`).join('')}
+      ${r._cats.slice(0, 2).map((c) => `<span class="tag soft">${esc(label('categories', c))}</span>`).join('')}
     </div>
   </article>`;
 }
@@ -320,7 +326,7 @@ function renderList() {
   const { list } = computeResults();
   const visible = list.slice(0, state.shown);
   $('#summary').innerHTML = `<span>${esc(t(state.lang, 'found', list.length))}</span>${
-    (state.query || state.categories.size || activeFilterCount() || state.onlyFav)
+    (state.query || state.use.size || activeFilterCount() || state.onlyFav)
       ? `<button type="button" class="link-btn" id="resetAll">${esc(t(state.lang, 'reset'))}</button>` : ''}`;
   if (list.length === 0) {
     $('#list').innerHTML = `<div class="empty">${esc(t(state.lang, state.onlyFav && favorites.size === 0 ? 'emptyFav' : 'empty'))}</div>`;
@@ -389,8 +395,10 @@ function renderDetail(id) {
         ${fact(t(L, 'lastCommit'), esc(formatDate(r.pushed_at, L) || t(L, 'unknown')))}
         ${fact(t(L, 'addedAt'), esc(formatDate(r.added_at, L) || t(L, 'unknown')))}
       </dl>
-      <h3>${esc(t(L, 'categories'))}</h3>
-      <div class="chip-wrap">${(r.categories || []).map((c) => `<button type="button" class="chip" data-jump-cat="${esc(c)}">${esc(label('categories', c))}</button>`).join('')}</div>
+      ${r._use.length ? `<h3>${esc(t(L, 'use'))}</h3>
+      <div class="chip-wrap">${r._use.map((c) => `<button type="button" class="chip" data-jump-group="use" data-jump-key="${esc(c)}">${esc(label('use', c))}</button>`).join('')}</div>` : ''}
+      ${r._cats.length ? `<h3>${esc(t(L, 'categories'))}</h3>
+      <div class="chip-wrap">${r._cats.map((c) => `<button type="button" class="chip" data-jump-group="categories" data-jump-key="${esc(c)}">${esc(label('categories', c))}</button>`).join('')}</div>` : ''}
       ${(r.compat || []).length ? `<h3>${esc(t(L, 'compat'))}</h3><div class="chip-wrap">${r.compat.map((c) => `<span class="tag">${esc(label('compat', c))}</span>`).join('')}</div>` : ''}
       ${(r.tags || []).length ? `<h3>${esc(t(L, 'tags'))}</h3><div class="chip-wrap">${r.tags.map((x) => `<button type="button" class="tag soft" data-jump-q="${esc(x)}">#${esc(x)}</button>`).join('')}</div>` : ''}
       <div class="actions">
@@ -462,7 +470,8 @@ function syncUrl() {
   const p = new URLSearchParams();
   p.set('lang', state.lang);
   if (state.query) p.set('q', state.query);
-  if (state.categories.size) p.set('cat', [...state.categories].join(','));
+  if (state.use.size) p.set('cat', [...state.use].join(','));
+  if (state.categories.size) p.set('tech', [...state.categories].join(','));
   if (state.openId) p.set('repo', state.openId);
   try { history.replaceState(history.state, '', `${location.pathname}?${p.toString()}`); } catch { /* sandboxed frame */ }
 }
@@ -470,12 +479,17 @@ function syncUrl() {
 function applyStartParam() {
   const qs = new URLSearchParams(location.search);
   if (qs.get('q')) state.query = qs.get('q');
-  if (qs.get('cat')) qs.get('cat').split(',').forEach((c) => taxonomy.categories[c] && state.categories.add(c));
+  const addKey = (k) => {
+    if (taxonomy.use[k]) state.use.add(k);
+    else if (taxonomy.categories[k]) state.categories.add(k);
+  };
+  if (qs.get('cat')) qs.get('cat').split(',').forEach(addKey);
+  if (qs.get('tech')) qs.get('tech').split(',').forEach(addKey);
   const sp = startParam();
   if (!sp) return;
   if (byId.has(sp)) { state.openId = sp; return; }
   // Формати: cat-mcp, fav, q-blender
-  if (sp.startsWith('cat-') && taxonomy.categories[sp.slice(4)]) state.categories.add(sp.slice(4));
+  if (sp.startsWith('cat-')) addKey(sp.slice(4));
   else if (sp === 'fav') state.onlyFav = true;
   else if (sp.startsWith('q-')) state.query = sp.slice(2).replace(/_/g, ' ');
 }
@@ -562,7 +576,7 @@ function bindEvents() {
     const chipBtn = e.target.closest('.chip[data-group]');
     if (chipBtn) {
       const { group, value } = chipBtn.dataset;
-      if (group === 'categories' && value === '') state.categories.clear();
+      if (group === 'use' && value === '') state.use.clear();
       else if (state[group].has(value)) state[group].delete(value);
       else state[group].add(value);
       haptic();
@@ -584,10 +598,10 @@ function bindEvents() {
     if (e.target.closest('#moreBtn')) { state.shown += CONFIG.pageSize; renderList(); return; }
     if (e.target.closest('#closeDetail')) { if (!isTelegram && history.state?.repo) history.back(); else closeDetail(); return; }
 
-    const jumpCat = e.target.closest('[data-jump-cat]');
-    if (jumpCat) {
+    const jump = e.target.closest('[data-jump-group]');
+    if (jump) {
       resetFilters(false);
-      state.categories.add(jumpCat.dataset.jumpCat);
+      state[jump.dataset.jumpGroup].add(jump.dataset.jumpKey);
       closeDetail();
       refresh();
       return;
