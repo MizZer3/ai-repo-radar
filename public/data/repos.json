@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "repos": [
     {
       "id": "sai2fast__zword",
@@ -22,8 +22,8 @@
       ],
       "language": "Rust",
       "license": "Apache-2.0",
-      "stars": 6039,
-      "stars_gain_day": 380,
+      "stars": 6262,
+      "stars_gain_day": 223,
       "quality": {
         "level": "raw",
         "note": {
@@ -49,10 +49,14 @@
         {
           "date": "2026-12-23",
           "stars": 6039
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 6262
         }
       ],
-      "forks": 749,
-      "open_issues": 71,
+      "forks": 775,
+      "open_issues": 75,
       "image": "https://repository-images.githubusercontent.com/1486665636/975339f9-79a4-4542-9bd7-7bb284deba36"
     },
     {
@@ -77,8 +81,8 @@
       ],
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "stars": 112806,
-      "stars_gain_day": 1101,
+      "stars": 113196,
+      "stars_gain_day": 390,
       "quality": {
         "level": "ready",
         "note": {
@@ -93,7 +97,7 @@
         "remotion"
       ],
       "added_at": "2026-12-15",
-      "pushed_at": "2026-12-23T20:19:27Z",
+      "pushed_at": "2026-12-24T11:25:38Z",
       "archived": false,
       "stars_history": [
         {
@@ -103,10 +107,14 @@
         {
           "date": "2026-12-23",
           "stars": 112806
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 113196
         }
       ],
-      "forks": 10618,
-      "open_issues": 324,
+      "forks": 10672,
+      "open_issues": 329,
       "image": "https://repository-images.githubusercontent.com/1177402105/22efe22c-0a60-4b45-90ef-316575d95375"
     },
     {
@@ -132,8 +140,8 @@
       ],
       "language": "JavaScript",
       "license": "Elastic-2.0",
-      "stars": 44131,
-      "stars_gain_day": 479,
+      "stars": 44248,
+      "stars_gain_day": 117,
       "quality": {
         "level": "ready",
         "note": {
@@ -148,7 +156,7 @@
         "memory"
       ],
       "added_at": "2026-12-15",
-      "pushed_at": "2026-12-23T19:42:17Z",
+      "pushed_at": "2026-12-24T07:37:58Z",
       "archived": false,
       "stars_history": [
         {
@@ -158,10 +166,14 @@
         {
           "date": "2026-12-23",
           "stars": 44131
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 44248
         }
       ],
-      "forks": 2908,
-      "open_issues": 38,
+      "forks": 2916,
+      "open_issues": 39,
       "image": null
     },
     {
@@ -185,8 +197,8 @@
       ],
       "language": "Rust",
       "license": "GPL-3.0",
-      "stars": 36772,
-      "stars_gain_day": 1322,
+      "stars": 37203,
+      "stars_gain_day": 431,
       "quality": {
         "level": "raw",
         "note": {
@@ -201,7 +213,7 @@
         "step"
       ],
       "added_at": "2026-12-15",
-      "pushed_at": "2026-12-23T14:38:11Z",
+      "pushed_at": "2026-12-24T04:58:10Z",
       "archived": false,
       "stars_history": [
         {
@@ -211,10 +223,14 @@
         {
           "date": "2026-12-23",
           "stars": 36772
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 37203
         }
       ],
-      "forks": 2821,
-      "open_issues": 211,
+      "forks": 2856,
+      "open_issues": 216,
       "image": null
     },
     {
@@ -235,8 +251,8 @@
       ],
       "language": "JavaScript",
       "license": "MIT",
-      "stars": 3512,
-      "stars_gain_day": 64,
+      "stars": 3555,
+      "stars_gain_day": 43,
       "quality": {
         "level": "raw",
         "note": {
@@ -261,9 +277,13 @@
         {
           "date": "2026-12-23",
           "stars": 3512
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 3555
         }
       ],
-      "forks": 266,
+      "forks": 269,
       "open_issues": 2,
       "image": null
     },
@@ -282,8 +302,8 @@
       "compat": [],
       "language": "TypeScript",
       "license": "AGPL-3.0",
-      "stars": 55152,
-      "stars_gain_day": 144,
+      "stars": 55175,
+      "stars_gain_day": 23,
       "quality": {
         "level": "ready",
         "note": {
@@ -308,9 +328,13 @@
         {
           "date": "2026-12-23",
           "stars": 55152
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 55175
         }
       ],
-      "forks": 6493,
+      "forks": 6497,
       "open_issues": 32,
       "image": null
     },
@@ -336,8 +360,8 @@
       ],
       "language": "TypeScript",
       "license": "MIT",
-      "stars": 123935,
-      "stars_gain_day": 254,
+      "stars": 124066,
+      "stars_gain_day": 131,
       "quality": {
         "level": "ready",
         "note": {
@@ -351,7 +375,7 @@
         "management"
       ],
       "added_at": "2026-12-15",
-      "pushed_at": "2026-12-23T20:23:16Z",
+      "pushed_at": "2026-12-24T09:50:00Z",
       "archived": false,
       "stars_history": [
         {
@@ -361,10 +385,14 @@
         {
           "date": "2026-12-23",
           "stars": 123935
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 124066
         }
       ],
-      "forks": 20698,
-      "open_issues": 6966,
+      "forks": 20720,
+      "open_issues": 6935,
       "image": null
     },
     {
@@ -389,8 +417,8 @@
       ],
       "language": "TypeScript",
       "license": "MIT",
-      "stars": 9222,
-      "stars_gain_day": 178,
+      "stars": 9335,
+      "stars_gain_day": 113,
       "quality": {
         "level": "raw",
         "note": {
@@ -414,10 +442,14 @@
         {
           "date": "2026-12-23",
           "stars": 9222
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 9335
         }
       ],
-      "forks": 764,
-      "open_issues": 11,
+      "forks": 770,
+      "open_issues": 10,
       "image": null
     },
     {
@@ -441,8 +473,8 @@
       ],
       "language": "Python",
       "license": "MIT",
-      "stars": 10615,
-      "stars_gain_day": 14,
+      "stars": 10617,
+      "stars_gain_day": 2,
       "quality": {
         "level": "ready",
         "note": {
@@ -457,7 +489,7 @@
         "python"
       ],
       "added_at": "2026-12-15",
-      "pushed_at": "2026-12-23T20:24:11Z",
+      "pushed_at": "2026-12-24T11:30:40Z",
       "archived": false,
       "stars_history": [
         {
@@ -467,10 +499,14 @@
         {
           "date": "2026-12-23",
           "stars": 10615
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 10617
         }
       ],
-      "forks": 1753,
-      "open_issues": 291,
+      "forks": 1755,
+      "open_issues": 299,
       "image": null
     },
     {
@@ -491,8 +527,8 @@
       ],
       "language": "Python",
       "license": "MIT",
-      "stars": 11207,
-      "stars_gain_day": 138,
+      "stars": 11310,
+      "stars_gain_day": 103,
       "quality": {
         "level": "suspicious",
         "note": {
@@ -516,10 +552,14 @@
         {
           "date": "2026-12-23",
           "stars": 11207
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 11310
         }
       ],
-      "forks": 2929,
-      "open_issues": 177,
+      "forks": 2967,
+      "open_issues": 178,
       "image": null
     },
     {
@@ -543,8 +583,8 @@
       ],
       "language": "TypeScript",
       "license": "Apache-2.0",
-      "stars": 6116,
-      "stars_gain_day": -110,
+      "stars": 6090,
+      "stars_gain_day": -26,
       "quality": {
         "level": "raw",
         "note": {
@@ -559,7 +599,7 @@
         "librarian"
       ],
       "added_at": "2026-12-15",
-      "pushed_at": "2026-12-23T17:12:27Z",
+      "pushed_at": "2026-12-24T08:51:32Z",
       "archived": false,
       "stars_history": [
         {
@@ -569,10 +609,14 @@
         {
           "date": "2026-12-23",
           "stars": 6116
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 6090
         }
       ],
       "forks": 572,
-      "open_issues": 171,
+      "open_issues": 170,
       "image": "https://repository-images.githubusercontent.com/741450201/ee7ce1b2-3cde-47ff-8b0e-64741ba318ae"
     },
     {
@@ -596,8 +640,8 @@
       ],
       "language": "Python",
       "license": "MIT",
-      "stars": 9662,
-      "stars_gain_day": 58,
+      "stars": 9677,
+      "stars_gain_day": 15,
       "quality": {
         "level": "raw",
         "note": {
@@ -621,9 +665,13 @@
         {
           "date": "2026-12-23",
           "stars": 9662
+        },
+        {
+          "date": "2026-12-24",
+          "stars": 9677
         }
       ],
-      "forks": 707,
+      "forks": 708,
       "open_issues": 48,
       "image": null
     }
