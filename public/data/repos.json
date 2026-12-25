@@ -3770,6 +3770,246 @@
       "archived": false,
       "open_issues": 0,
       "image": "https://repository-images.githubusercontent.com/1501202647/2448a774-62e8-43ff-858f-91857520f05a"
+    },
+    {
+      "id": "MiG-NJU__MiniSkydive",
+      "full_name": "MiG-NJU/MiniSkydive",
+      "url": "https://github.com/MiG-NJU/MiniSkydive",
+      "description": {
+        "uk": "Голосовий агент для комп'ютера від дослідників NJU: слухає й діє водночас, разом із власним бенчмарком і статтею.",
+        "en": "Voice desktop agent from NJU researchers that listens and acts at the same time, with its own benchmark and paper."
+      },
+      "use": [
+        "automation",
+        "building-agents"
+      ],
+      "categories": [
+        "computer-use"
+      ],
+      "type": "agent",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 1364,
+      "forks": 176,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-25",
+          "stars": 1364
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Є тести, інсталятори й активні виправлення, але багато відкритих багів, а Windows і Linux поки в попередній версії.",
+          "en": "Has tests, installers and active fixes, but many open bugs, and Windows and Linux are still previews."
+        }
+      },
+      "tags": [
+        "voice",
+        "desktop",
+        "benchmark"
+      ],
+      "added_at": "2026-12-25",
+      "pushed_at": "2026-12-25T09:37:33Z",
+      "archived": false,
+      "open_issues": 79,
+      "image": null
+    },
+    {
+      "id": "qybaihe__skyphone",
+      "full_name": "qybaihe/skyphone",
+      "url": "https://github.com/qybaihe/skyphone",
+      "description": {
+        "uk": "Керування Android-телефоном голосом через ChatGPT Skydive, плюс MCP-інструменти для агентів.",
+        "en": "Voice control of an Android phone through ChatGPT Skydive, plus MCP tools for agents."
+      },
+      "use": [
+        "automation"
+      ],
+      "categories": [
+        "mcp",
+        "computer-use"
+      ],
+      "type": "tool",
+      "compat": [
+        "claude-code",
+        "codex",
+        "any-mcp"
+      ],
+      "language": "Rust",
+      "license": "MIT",
+      "stars": 1150,
+      "forks": 174,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-25",
+          "stars": 1150
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "CI, тести й релізи, але на деяких телефонах є свіжі баги. Модель діє без підтверджень, тож вмикай лише на своєму пристрої.",
+          "en": "CI, tests and releases, but fresh bugs on some phones. The model acts without confirmations, so use it only on your own device."
+        }
+      },
+      "tags": [
+        "android",
+        "voice",
+        "adb"
+      ],
+      "added_at": "2026-12-25",
+      "pushed_at": "2026-12-25T11:13:13Z",
+      "archived": false,
+      "open_issues": 10,
+      "image": null
+    },
+    {
+      "id": "xzx34__PaperDraw",
+      "full_name": "xzx34/PaperDraw",
+      "url": "https://github.com/xzx34/PaperDraw",
+      "description": {
+        "uk": "Набір інструкцій, з яким Claude Code чи Codex малює рисунки й таблиці для наукових статей: кілька варіантів, потім вибір і правки.",
+        "en": "A harness that has Claude Code or Codex draw figures and tables for research papers: several drafts, then a pick and revisions."
+      },
+      "use": [
+        "docs",
+        "image"
+      ],
+      "categories": [
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code",
+        "codex"
+      ],
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 1182,
+      "forks": 65,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-25",
+          "stars": 1182
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Зрозуміла інструкція й ліцензія Apache, але лише кілька комітів і без тестів.",
+          "en": "Clear guide and Apache license, but only a few commits and no tests."
+        }
+      },
+      "tags": [
+        "scientific-figures",
+        "papers"
+      ],
+      "added_at": "2026-12-25",
+      "pushed_at": "2026-12-23T01:38:45Z",
+      "archived": false,
+      "open_issues": 1,
+      "image": null
+    },
+    {
+      "id": "JLSteenwyk__iris",
+      "full_name": "JLSteenwyk/iris",
+      "url": "https://github.com/JLSteenwyk/iris",
+      "description": {
+        "uk": "17 скілів для наукової візуалізації: графіки з таблиць, ілюстрації й графічні анотації для Claude Code, Codex і OpenCode.",
+        "en": "17 scientific visualization skills for Claude Code, Codex and OpenCode: plots from tables, illustrations and graphical abstracts."
+      },
+      "use": [
+        "image",
+        "docs"
+      ],
+      "categories": [
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code",
+        "codex"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 277,
+      "forks": 8,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-25",
+          "stars": 277
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Є тести, релізи й ліцензія MIT, але проєкт молодий, близько десятка комітів.",
+          "en": "Has tests, releases and an MIT license, but the project is young, about a dozen commits."
+        }
+      },
+      "tags": [
+        "scientific-plotting",
+        "data-visualization"
+      ],
+      "added_at": "2026-12-25",
+      "pushed_at": "2026-12-22T19:36:52Z",
+      "archived": false,
+      "open_issues": 1,
+      "image": null
+    },
+    {
+      "id": "cayden970207__nb3-pixel-character-craft",
+      "full_name": "cayden970207/nb3-pixel-character-craft",
+      "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
+      "description": {
+        "uk": "Скіл для піксельних спрайтів персонажів і тварин у 8 напрямках за допомогою Nano Banana 3, готових для ігор.",
+        "en": "Skill for 8-direction pixel sprites of characters and pets made with Nano Banana 3, ready for games."
+      },
+      "use": [
+        "gamedev",
+        "image"
+      ],
+      "categories": [
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [],
+      "language": "Python",
+      "license": null,
+      "stars": 1757,
+      "forks": 206,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-25",
+          "stars": 1757
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Скрипти й зразки є, але лише кілька комітів і без тестів. В issues пишуть, що піксель виходить не зовсім чистий.",
+          "en": "Scripts and samples included, but only a few commits and no tests. Issues report the pixels aren't fully clean."
+        }
+      },
+      "tags": [
+        "pixel-art",
+        "sprite-sheet",
+        "godot"
+      ],
+      "added_at": "2026-12-25",
+      "pushed_at": "2026-12-18T11:12:10Z",
+      "archived": false,
+      "open_issues": 6,
+      "image": null
     }
   ]
 }
