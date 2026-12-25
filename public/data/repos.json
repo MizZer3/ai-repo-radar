@@ -3309,6 +3309,199 @@
       "archived": false,
       "open_issues": 14079,
       "image": null
+    },
+    {
+      "id": "yetone__alma",
+      "full_name": "yetone/alma",
+      "url": "https://github.com/yetone/alma",
+      "description": {
+        "uk": "Застосунок для комп'ютера й телефона, що показує агентів Claude Code, Codex і pi як чати й підказує, кому потрібна твоя відповідь.",
+        "en": "Desktop and mobile app that shows Claude Code, Codex and pi agents as chats and flags which one needs your reply."
+      },
+      "use": [
+        "coding",
+        "building-agents"
+      ],
+      "categories": [
+        "coding-agents"
+      ],
+      "type": "app",
+      "compat": [
+        "claude-code",
+        "codex"
+      ],
+      "language": "Go",
+      "license": "MIT",
+      "stars": 2885,
+      "forks": 478,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-25",
+          "stars": 2885
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Код відкрили лише 24 грудня, тож проєкт зовсім свіжий. Сторінку репо мені відкрити не вдалося, дані з пошуку GitHub.",
+          "en": "Open-sourced only on Dec 24, so it's very fresh. I couldn't open the repo page; data comes from GitHub search."
+        }
+      },
+      "tags": [
+        "multi-agent",
+        "mobile",
+        "agent-chat"
+      ],
+      "added_at": "2026-12-25",
+      "pushed_at": "2026-12-25T07:54:06Z",
+      "archived": false,
+      "open_issues": 67,
+      "image": null
+    },
+    {
+      "id": "nexu-io__opentv",
+      "full_name": "nexu-io/opentv",
+      "url": "https://github.com/nexu-io/opentv",
+      "description": {
+        "uk": "Відкрита студія для коротких серіалів і моушн-коміксів з шаблонами, якою можна керувати з кодинг-агента через MCP.",
+        "en": "Open-source studio for short dramas and motion comics with templates, driven from a coding agent over MCP."
+      },
+      "use": [
+        "video",
+        "content"
+      ],
+      "categories": [
+        "mcp"
+      ],
+      "type": "app",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "antigravity",
+        "any-mcp"
+      ],
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "stars": 2494,
+      "forks": 492,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-25",
+          "stars": 2494
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Близько 400 комітів і версія 0.1.x. Готові інсталятори лежать не на GitHub, а на сайті розробника.",
+          "en": "About 400 commits at version 0.1.x. Prebuilt installers are hosted on the developer's site, not GitHub."
+        }
+      },
+      "tags": [
+        "short-drama",
+        "ai-video",
+        "motion-comics"
+      ],
+      "added_at": "2026-12-25",
+      "pushed_at": "2026-12-25T07:35:01Z",
+      "archived": false,
+      "open_issues": 24,
+      "image": null
+    },
+    {
+      "id": "thom-heinrich__piratecontextprotocol",
+      "full_name": "thom-heinrich/piratecontextprotocol",
+      "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "description": {
+        "uk": "Протокол і сервер, які дають агенту доступ до твоїх застосунків через звичайне посилання з обмеженими правами.",
+        "en": "Protocol and server that let an agent use your apps through an ordinary HTTPS link with scoped permissions."
+      },
+      "use": [
+        "building-agents",
+        "automation"
+      ],
+      "categories": [],
+      "type": "tool",
+      "compat": [],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 804,
+      "forks": 25,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-25",
+          "stars": 804
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Тести, Docker і реліз сервера 0.5.8, але лише 11 комітів. Зміни робляться GET-запитами, тож посилання треба берегти як пароль.",
+          "en": "Tests, Docker and server release 0.5.8, but only 11 commits. Writes happen over GET, so treat links like passwords."
+        }
+      },
+      "tags": [
+        "protocol",
+        "capability-urls"
+      ],
+      "added_at": "2026-12-25",
+      "pushed_at": "2026-12-24T15:41:25Z",
+      "archived": false,
+      "open_issues": 3,
+      "image": null
+    },
+    {
+      "id": "ndragun92__gamedev-craft",
+      "full_name": "ndragun92/gamedev-craft",
+      "url": "https://github.com/ndragun92/gamedev-craft",
+      "description": {
+        "uk": "19 скілів для Codex і Claude Code, що допомагають знаходити й виправляти проблеми у відчутті гри: рух, бій, підвисання.",
+        "en": "19 skills for Codex and Claude Code that help find and fix game feel problems: movement, combat, stutters."
+      },
+      "use": [
+        "gamedev",
+        "coding"
+      ],
+      "categories": [
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code",
+        "codex"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 362,
+      "forks": 37,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-25",
+          "stars": 362
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Звичайні Markdown-скіли з тестами інсталятора, ліцензія MIT, але лише 3 коміти.",
+          "en": "Plain Markdown skills with installer tests, MIT license, but only 3 commits."
+        }
+      },
+      "tags": [
+        "game-design",
+        "playtesting",
+        "game-feel"
+      ],
+      "added_at": "2026-12-25",
+      "pushed_at": "2026-12-23T20:22:29Z",
+      "archived": false,
+      "open_issues": 0,
+      "image": null
     }
   ]
 }
