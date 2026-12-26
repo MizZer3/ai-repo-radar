@@ -4553,6 +4553,198 @@
       "archived": false,
       "open_issues": 0,
       "image": null
+    },
+    {
+      "id": "context-dot-dev__blood-browser",
+      "full_name": "context-dot-dev/blood-browser",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "description": {
+        "uk": "Безголовий браузер в одному файлі без Chromium: HTML, скриншоти, PDF, сумісність із Playwright і вбудований MCP-сервер для агентів.",
+        "en": "A headless browser in one file with no Chromium inside: HTML, screenshots, PDFs, Playwright compatibility and a built-in MCP server for agents."
+      },
+      "use": [
+        "automation",
+        "coding"
+      ],
+      "categories": [
+        "mcp",
+        "computer-use"
+      ],
+      "type": "tool",
+      "compat": [
+        "claude-code",
+        "codex",
+        "cursor",
+        "any-mcp"
+      ],
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 1664,
+      "forks": 105,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-26",
+          "stars": 1664
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Зовсім свіжий, з 25 грудня: релізи, пакет у npm та інсталятор із перевіркою контрольної суми, але в issues багато свіжих багів.",
+          "en": "Brand new, since Dec 25: releases, an npm package and a checksum-verified installer, but many fresh bug reports."
+        }
+      },
+      "tags": [
+        "browser",
+        "scraping",
+        "playwright",
+        "headless"
+      ],
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-26T17:53:13Z",
+      "archived": false,
+      "open_issues": 85,
+      "image": null
+    },
+    {
+      "id": "anomalyco__bloodshot",
+      "full_name": "anomalyco/bloodshot",
+      "url": "https://github.com/anomalyco/bloodshot",
+      "description": {
+        "uk": "Кіностудія в коді: 3D, рендер, симуляції, моушн-графіка, монтаж і звук в одному проєкті, зі скілом для агентів і перевіркою кожного кадру.",
+        "en": "A code-first film studio: 3D, path tracing, simulation, motion graphics, editing and sound in one codebase, with an agent skill and per-frame checks."
+      },
+      "use": [
+        "video",
+        "3d"
+      ],
+      "categories": [
+        "skills"
+      ],
+      "type": "engine",
+      "compat": [],
+      "language": "C",
+      "license": "MIT",
+      "stars": 2353,
+      "forks": 89,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-26",
+          "stars": 2353
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Версія 0.1 від команди opencode з 25 грудня: є тести й інсталятори, але відкритих багів багато.",
+          "en": "Version 0.1 from the opencode team, since Dec 25: tests and installers, but many open bugs."
+        }
+      },
+      "tags": [
+        "film",
+        "rendering",
+        "animation",
+        "motion-graphics"
+      ],
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-26T15:37:47Z",
+      "archived": false,
+      "open_issues": 34,
+      "image": null
+    },
+    {
+      "id": "garycaogan__gary-hometown-3d",
+      "full_name": "garycaogan/gary-hometown-3d",
+      "url": "https://github.com/garycaogan/gary-hometown-3d",
+      "description": {
+        "uk": "Повний Blender-проєкт 46-секундного кадру сільського дому, плюс метод, як за AI-відео відбудувати місце дії в 3D.",
+        "en": "A full Blender project for a 46-second one-take of a country house, plus a method to rebuild an AI video's location as a 3D scene."
+      },
+      "use": [
+        "3d",
+        "video"
+      ],
+      "categories": [],
+      "type": "tool",
+      "compat": [],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 378,
+      "forks": 47,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-26",
+          "stars": 378
+        }
+      ],
+      "quality": {
+        "level": "demo",
+        "note": {
+          "uk": "Навчальний приклад: код сцени, камера, світло й хмарний рендер, але це приклад, а не інструмент.",
+          "en": "A learning example: scene code, camera, lighting and cloud rendering, but it's an example, not a tool."
+        }
+      },
+      "tags": [
+        "blender",
+        "cycles",
+        "procedural"
+      ],
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-25T08:50:43Z",
+      "archived": false,
+      "open_issues": 0,
+      "image": null
+    },
+    {
+      "id": "aimrdy__dotta-experiments",
+      "full_name": "aimrdy/dotta-experiments",
+      "url": "https://github.com/aimrdy/dotta-experiments",
+      "description": {
+        "uk": "Скіл для Claude Code: агент будує справжню 3D-модель і показує її чіткою піксельною графікою, з трьома готовими прикладами.",
+        "en": "A Claude Code skill: the agent builds a real 3D model and draws it as crisp pixel art, with three finished examples."
+      },
+      "use": [
+        "3d",
+        "gamedev"
+      ],
+      "categories": [
+        "skills"
+      ],
+      "type": "skill",
+      "compat": [
+        "claude-code"
+      ],
+      "language": "JavaScript",
+      "license": "MIT",
+      "stars": 354,
+      "forks": 16,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-26",
+          "stars": 354
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Свіжий, з 24 грудня: приклади на Three.js і WebGPU працюють у браузері, але перевірено лише на Windows і тестів не видно.",
+          "en": "Fresh, since Dec 24: Three.js and WebGPU examples run in the browser, but tested only on Windows and no tests seen."
+        }
+      },
+      "tags": [
+        "pixel-art",
+        "threejs",
+        "webgpu"
+      ],
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-24T08:43:45Z",
+      "archived": false,
+      "open_issues": 1,
+      "image": null
     }
   ]
 }
