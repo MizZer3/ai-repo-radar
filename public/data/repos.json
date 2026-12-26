@@ -4010,6 +4010,245 @@
       "archived": false,
       "open_issues": 6,
       "image": null
+    },
+    {
+      "id": "voyager-so__physika",
+      "full_name": "voyager-so/physika",
+      "url": "https://github.com/voyager-so/physika",
+      "description": {
+        "uk": "Фізичний рушій для агентів: тверді тіла, руйнування, тканина й рідини в Blender або окремо з Python.",
+        "en": "Physics engine for agents: rigid bodies, fracture, cloth and fluids in Blender or standalone from Python."
+      },
+      "use": [
+        "3d"
+      ],
+      "categories": [
+        "skills"
+      ],
+      "type": "engine",
+      "compat": [],
+      "language": "C++",
+      "license": null,
+      "stars": 659,
+      "forks": 46,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-26",
+          "stars": 659
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Пакет на PyPI версії 0.3, релізи й скіл для агентів. Тести я не перевіряв. Аддон для Blender під GPL-3.0.",
+          "en": "PyPI package at version 0.3, releases and an agent skill. Tests not checked. The Blender add-on is GPL-3.0."
+        }
+      },
+      "tags": [
+        "blender",
+        "physics",
+        "simulation"
+      ],
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-20T07:10:14Z",
+      "archived": false,
+      "open_issues": 2,
+      "image": null
+    },
+    {
+      "id": "pingdotgg__t3os",
+      "full_name": "pingdotgg/t3os",
+      "url": "https://github.com/pingdotgg/t3os",
+      "description": {
+        "uk": "Операційна система на базі Ubuntu для окремого ПК, на якому працюють лише агенти: усе потрібне їм уже встановлено.",
+        "en": "Ubuntu-based OS for a spare PC that only agents use, with everything they need preinstalled."
+      },
+      "use": [
+        "coding",
+        "automation"
+      ],
+      "categories": [
+        "coding-agents",
+        "computer-use"
+      ],
+      "type": "tool",
+      "compat": [
+        "claude-code"
+      ],
+      "language": "Python",
+      "license": "MIT",
+      "stars": 936,
+      "forks": 56,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-26",
+          "stars": 936
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Рання альфа: CI й релізи є, але багато відкритих issues про залізо. Встановлення стирає весь диск.",
+          "en": "Early alpha: CI and releases, but many open hardware issues. Installing wipes the whole disk."
+        }
+      },
+      "tags": [
+        "os",
+        "linux",
+        "agents"
+      ],
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-26T03:53:25Z",
+      "archived": false,
+      "open_issues": 39,
+      "image": null
+    },
+    {
+      "id": "current__matter",
+      "full_name": "current/matter",
+      "url": "https://github.com/current/matter",
+      "description": {
+        "uk": "Застосунок для Mac, де Claude Code, Codex та інші агенти працюють поруч на твоїх наявних підписках.",
+        "en": "Mac app that runs Claude Code, Codex and other agents side by side on subscriptions you already have."
+      },
+      "use": [
+        "coding"
+      ],
+      "categories": [
+        "coding-agents"
+      ],
+      "type": "app",
+      "compat": [
+        "claude-code",
+        "codex",
+        "antigravity"
+      ],
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 333,
+      "forks": 28,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-26",
+          "stars": 333
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Активна розробка: щоденні збірки, CI, встановлення через Homebrew, але це ще версія 0.1.",
+          "en": "Active development: nightly builds, CI, Homebrew install, but still version 0.1."
+        }
+      },
+      "tags": [
+        "macos",
+        "multi-agent",
+        "terminal"
+      ],
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-25T20:06:34Z",
+      "archived": false,
+      "open_issues": 26,
+      "image": null
+    },
+    {
+      "id": "ftooling__fcode",
+      "full_name": "ftooling/fcode",
+      "url": "https://github.com/ftooling/fcode",
+      "description": {
+        "uk": "Кодинг-агент на Rust: CLI, термінальний інтерфейс і десктоп, з MCP, пісочницею й кількома агентами разом.",
+        "en": "Rust coding agent: CLI, terminal UI and desktop, with MCP, sandboxing and a multi-agent swarm."
+      },
+      "use": [
+        "coding"
+      ],
+      "categories": [
+        "coding-agents",
+        "mcp"
+      ],
+      "type": "agent",
+      "compat": [
+        "any-mcp"
+      ],
+      "language": "Rust",
+      "license": "AGPL-3.0",
+      "stars": 355,
+      "forks": 9,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-26",
+          "stars": 355
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Релізи до 1.0.7, CI, інсталятор перевіряє контрольні суми. Проєкт молодий, користувачів поки мало. Ліцензія AGPL-3.0.",
+          "en": "Releases up to 1.0.7, CI, installer verifies checksums. Young project with few users so far. AGPL-3.0 license."
+        }
+      },
+      "tags": [
+        "rust",
+        "tui",
+        "sandbox"
+      ],
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-26T06:15:39Z",
+      "archived": false,
+      "open_issues": 17,
+      "image": null
+    },
+    {
+      "id": "Ajian-Motion__ajian-motion",
+      "full_name": "Ajian-Motion/ajian-motion",
+      "url": "https://github.com/Ajian-Motion/ajian-motion",
+      "description": {
+        "uk": "Процедурна анімація людини: ходьба, біг і жести, які агент створює й редагує у форматі JSON.",
+        "en": "Procedural human animation: walks, runs and gestures that an agent creates and edits as JSON."
+      },
+      "use": [
+        "3d",
+        "gamedev"
+      ],
+      "categories": [
+        "skills"
+      ],
+      "type": "engine",
+      "compat": [
+        "codex"
+      ],
+      "language": "HTML",
+      "license": "MIT",
+      "stars": 317,
+      "forks": 50,
+      "stars_gain_day": null,
+      "stars_history": [
+        {
+          "date": "2026-12-26",
+          "stars": 317
+        }
+      ],
+      "quality": {
+        "level": "raw",
+        "note": {
+          "uk": "Зовсім свіже, близько 2 днів: є реліз, скіл і переглядач у браузері, але тестів не видно.",
+          "en": "Brand new, about 2 days old: a release, a skill and a browser viewer, but no tests seen."
+        }
+      },
+      "tags": [
+        "animation",
+        "motion",
+        "character"
+      ],
+      "added_at": "2026-12-26",
+      "pushed_at": "2026-12-26T01:15:13Z",
+      "archived": false,
+      "open_issues": 0,
+      "image": null
     }
   ]
 }
